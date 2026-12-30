@@ -2,6 +2,8 @@
 
 14 个可直接安装的 Agent 技能（[SKILL.md](https://www.workbuddy.cn/docs/workbuddy/Overview) 规范），MIT 许可。覆盖 PPT / 报告生产、写作、自绘图与本地环境工具等日常研究工作流。
 
+> 本仓库全部为免费版。各技能另有 **Pro 版**（独占章节与工具链：动态叙事九图、QA 工具链、五步提取流程、三档判定表等），购买渠道见 [专业版在哪买](#专业版pro在哪买)。
+
 ## 技能清单
 
 | 目录 | 技能 | 说明 |
@@ -25,8 +27,26 @@
 
 把技能目录拷贝到 Agent 的技能目录（如 `~/.workbuddy/skills/`），保持目录内 `SKILL.md` 在顶层即可。Agent 按 SKILL.md 的触发词自动调用。
 
+## 专业版（Pro）在哪买
+
+免费版练手够用；需要独占章节与工具链时，Pro 版在三个平台分发。同一技能在各平台名称一致，价格以平台标价为准。
+
+### SkillHub 技能市场
+
+- [会动的 PPT · Pro](https://skillhub.cn/skills/user_38e1164a/bit-html-presentation-deck-pro) —— 单次调用 0.50 元，在售
+- [个人写作风格生成器 · Pro](https://skillhub.cn/skills/user_38e1164a/bit-personal-writing-style-builder-pro) —— 单次调用 0.05 元（新版本审核中，页面稍后开放）
+
+其余技能的 Pro 版正在陆续上架，在 SkillHub 搜索「BIT ·」可找到同系列全部技能。
+
+### 支付宝 SkillPay
+
+支付宝内搜索同名商品，或访问 [SkillPay](https://skillpay.alipay.com/) ：买断制一次付费拿整包，订阅制按周期使用。购买流程：复制商品「购买指令」发给 Agent（WorkBuddy / 豆包 / 千问 / Codex / Cursor 等），对话内完成付款与安装。
+
+### WorkBuddy 技能市场
+
+WorkBuddy 客户端左侧「专家 · 技能 · 连接器 → 技能」，搜索技能名一键安装。
+
 ## 说明
 
-- 本仓库全部为免费版；另有 PRO 版在技能市场上架，含更多独占章节与工具链。
 - 所有示例数据均为演示用途，不含真实业务数据。
 - License: MIT
