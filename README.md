@@ -93,19 +93,37 @@ WorkBuddy 市场上的 Pro 技能同样**含持续更新**，与订阅版权益�
 
 ### 效果预览
 
-**会动的 PPT Pro** —— 真实演示页截图
+免费版有东西，PRO 版更有东西，丰俭由人。
+
+**会动的 PPT** —— 左：免费版给什么；右：PRO 版多什么
+
+<img src="media/pro-preview/ppt-deck/00-免费版总览.png" width="330"> <img src="media/pro-preview/ppt-deck/00-Pro版总览.png" width="330">
+
+PRO 版实际效果：
 
 <img src="media/pro-preview/ppt-deck/01-封面-会动的PPT装得下视频与动效.png" width="230"> <img src="media/pro-preview/ppt-deck/02-可互动图表-数据在指尖.png" width="230"> <img src="media/pro-preview/ppt-deck/03-动态图型集锦-赛跑与玫瑰.png" width="230"> <img src="media/pro-preview/ppt-deck/04-三十种图型动态画廊.png" width="230">
 
-**跨媒介自绘图 Pro** —— 脚本真实输出
+**跨媒介自绘图** —— 左：免费版给什么；右：PRO 版多什么
+
+<img src="media/pro-preview/chart-craft/00-免费版总览.png" width="330"> <img src="media/pro-preview/chart-craft/00-Pro版总览.png" width="330">
+
+PRO 版实际效果：
 
 <img src="media/pro-preview/chart-craft/01-雷达图-多维评分对比.png" width="230"> <img src="media/pro-preview/chart-craft/02-箱线图-可比估值分布.png" width="230"> <img src="media/pro-preview/chart-craft/03-K线图-股价走势.png" width="230"> <img src="media/pro-preview/chart-craft/04-甘特图-项目排期.png" width="230">
 
-**个人写作风格生成器 Pro** —— 能力与流程
+**个人写作风格生成器** —— 左：免费版给什么；右：PRO 版多什么
+
+<img src="media/pro-preview/writing-style/00-免费版总览.png" width="330"> <img src="media/pro-preview/writing-style/00-Pro版总览.png" width="330">
+
+PRO 版实际效果：
 
 <img src="media/pro-preview/writing-style/01-产品总览-从范本到风格技能包.png" width="230"> <img src="media/pro-preview/writing-style/02-五步提取流程.png" width="230"> <img src="media/pro-preview/writing-style/03-十维度风格框架.png" width="230"> <img src="media/pro-preview/writing-style/04-改写前后对比.png" width="230">
 
-**工作区安全清理 Pro** —— 判定表与防线
+**工作区安全清理** —— 左：免费版给什么；右：PRO 版多什么
+
+<img src="media/pro-preview/workspace-cleanup/00-免费版总览.png" width="330"> <img src="media/pro-preview/workspace-cleanup/00-Pro版总览.png" width="330">
+
+PRO 版实际效果：
 
 <img src="media/pro-preview/workspace-cleanup/01-产品总览-三档处置.png" width="230"> <img src="media/pro-preview/workspace-cleanup/02-试运行报告-清单先行.png" width="230"> <img src="media/pro-preview/workspace-cleanup/03-三档判定表.png" width="230"> <img src="media/pro-preview/workspace-cleanup/04-误删防线.png" width="230">
 
