@@ -34,9 +34,9 @@
 ### SkillHub 技能市场
 
 - [会动的 PPT · Pro](https://skillhub.cn/skills/user_38e1164a/bit-html-presentation-deck-pro) —— 单次调用 0.50 元，在售
-- [跨媒介自绘图 · Pro](https://skillhub.cn/skills/user_38e1164a/bit-chart-craft-pro) —— 单次调用 0.50 元（审核中，页面稍后开放）
-- [工作区安全清理 · Pro](https://skillhub.cn/skills/user_38e1164a/bit-workspace-cleanup-safe-pro) —— 单次调用 0.10 元（审核中，页面稍后开放）
-- [个人写作风格生成器 · Pro](https://skillhub.cn/skills/user_38e1164a/bit-personal-writing-style-builder-pro) —— 单次调用 0.05 元（新版本审核中，页面稍后开放）
+- [跨媒介自绘图 · Pro](https://skillhub.cn/skills/user_38e1164a/bit-chart-craft-pro) —— 单次调用 0.50 元，在售
+- [工作区安全清理 · Pro](https://skillhub.cn/skills/user_38e1164a/bit-workspace-cleanup-safe-pro) —— 单次调用 0.10 元，在售
+- [个人写作风格生成器 · Pro](https://skillhub.cn/skills/user_38e1164a/bit-personal-writing-style-builder-pro) —— 单次调用 0.05 元，在售（新版本含完整付费改造，审核中）
 
 在 SkillHub 搜索「BIT ·」可找到同系列全部技能。
 
