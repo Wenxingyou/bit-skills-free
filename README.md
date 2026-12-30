@@ -53,6 +53,8 @@ WorkBuddy 客户端左侧「专家 · 技能 · 连接器 → 技能」搜索技
 - [会动的 PPT · Pro](https://www.workbuddy.cn/share/asset?shareCode=KwXzK333MIoXER3IePIxt9&sig=Ah0ot2S_REICGYy7)
 - [工作区安全清理 · Pro](https://www.workbuddy.cn/share/asset?shareCode=N8nOYOuhOVrhe1jFQeSpmG&sig=RuIj315k3zgr_yYZ)
 
+WorkBuddy 市场上的 Pro 技能同样**含持续更新**，与订阅版权益一致：新能力随版本迭代免费升级。
+
 ## 说明
 
 - 所有示例数据均为演示用途，不含真实业务数据。
@@ -89,7 +91,7 @@ WorkBuddy 客户端左侧「专家 · 技能 · 连接器 → 技能」搜索技
 </tr>
 </table>
 
-不想扫码的，也可以在 WorkBuddy 技能市场搜同名技能，或用直达链接一键安装：
+不想扫码的，也可以在 WorkBuddy 技能市场搜同名技能，或用直达链接一键安装——同样含持续更新，新版本免费升级：
 
 - [个人写作风格生成器 · Pro](https://www.workbuddy.cn/share/asset?shareCode=aoErSEBPvGOxjH0FBr1FMl&sig=-9_mDV267kkiPj06)
 - [跨媒介自绘图 · Pro](https://www.workbuddy.cn/share/asset?shareCode=k3w1RKGvxYzMavJQcZaZ7w&sig=NsxhD8j3X3Wk0oMe)
