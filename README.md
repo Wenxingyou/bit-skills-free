@@ -42,7 +42,27 @@
 
 ### 支付宝 SkillPay
 
-支付宝扫二维码直接购买，或访问 [SkillPay](https://skillpay.alipay.com/) 搜索商品名。买断制一次付费拿整包，订阅制按周期使用。也可以把商品「购买指令」复制给 Agent（WorkBuddy / 豆包 / 千问 / Codex / Cursor 等），对话内完成付款与安装。
+支付宝扫页尾二维码直接购买，或访问 [SkillPay](https://skillpay.alipay.com/) 搜索商品名。买断制一次付费拿整包，订阅制按周期使用。也可以把商品「购买指令」复制给 Agent（WorkBuddy / 豆包 / 千问 / Codex / Cursor 等），对话内完成付款与安装。
+
+### WorkBuddy 技能市场
+
+WorkBuddy 客户端左侧「专家 · 技能 · 连接器 → 技能」搜索技能名安装，或用直达链接：
+
+- [个人写作风格生成器 · Pro](https://www.workbuddy.cn/share/asset?shareCode=aoErSEBPvGOxjH0FBr1FMl&sig=-9_mDV267kkiPj06)
+- [跨媒介自绘图 · Pro](https://www.workbuddy.cn/share/asset?shareCode=k3w1RKGvxYzMavJQcZaZ7w&sig=NsxhD8j3X3Wk0oMe)
+- [会动的 PPT · Pro](https://www.workbuddy.cn/share/asset?shareCode=KwXzK333MIoXER3IePIxt9&sig=Ah0ot2S_REICGYy7)
+- [工作区安全清理 · Pro](https://www.workbuddy.cn/share/asset?shareCode=N8nOYOuhOVrhe1jFQeSpmG&sig=RuIj315k3zgr_yYZ)
+
+## 说明
+
+- 所有示例数据均为演示用途，不含真实业务数据。
+- License: MIT
+
+---
+
+## 用得顺手？试试完整的 Pro 版
+
+免费版拿来用着顺手的话，可以去支付宝 SkillPay 配上完整的 Pro 版：动态叙事九图、QA 工具链、铁律判定表这些独占内容都解锁了。好用的话就付费喽。
 
 <table>
 <tr>
@@ -69,11 +89,9 @@
 </tr>
 </table>
 
-### WorkBuddy 技能市场
+不想扫码的，也可以在 WorkBuddy 技能市场搜同名技能，或用直达链接一键安装：
 
-WorkBuddy 客户端左侧「专家 · 技能 · 连接器 → 技能」，搜索技能名一键安装。
-
-## 说明
-
-- 所有示例数据均为演示用途，不含真实业务数据。
-- License: MIT
+- [个人写作风格生成器 · Pro](https://www.workbuddy.cn/share/asset?shareCode=aoErSEBPvGOxjH0FBr1FMl&sig=-9_mDV267kkiPj06)
+- [跨媒介自绘图 · Pro](https://www.workbuddy.cn/share/asset?shareCode=k3w1RKGvxYzMavJQcZaZ7w&sig=NsxhD8j3X3Wk0oMe)
+- [会动的 PPT · Pro](https://www.workbuddy.cn/share/asset?shareCode=KwXzK333MIoXER3IePIxt9&sig=Ah0ot2S_REICGYy7)
+- [工作区安全清理 · Pro](https://www.workbuddy.cn/share/asset?shareCode=N8nOYOuhOVrhe1jFQeSpmG&sig=RuIj315k3zgr_yYZ)
