@@ -42,7 +42,32 @@
 
 ### 支付宝 SkillPay
 
-支付宝内搜索同名商品，或访问 [SkillPay](https://skillpay.alipay.com/) ：买断制一次付费拿整包，订阅制按周期使用。购买流程：复制商品「购买指令」发给 Agent（WorkBuddy / 豆包 / 千问 / Codex / Cursor 等），对话内完成付款与安装。
+支付宝扫二维码直接购买，或访问 [SkillPay](https://skillpay.alipay.com/) 搜索商品名。买断制一次付费拿整包，订阅制按周期使用。也可以把商品「购买指令」复制给 Agent（WorkBuddy / 豆包 / 千问 / Codex / Cursor 等），对话内完成付款与安装。
+
+<table>
+<tr>
+<td align="center" width="25%">
+<b>个人写作风格生成器 Pro</b><br>
+一次性买断 · ¥0.5<br>
+<img src="media/skillpay/personal-writing-style-pro.png" width="170">
+</td>
+<td align="center" width="25%">
+<b>跨媒介自绘图 Pro</b><br>
+订阅制 · ¥2.99/月<br>
+<img src="media/skillpay/chart-craft-pro.png" width="170">
+</td>
+<td align="center" width="25%">
+<b>会动的 PPT Pro</b><br>
+订阅制 · ¥10/月<br>
+<img src="media/skillpay/presentation-deck-pro.png" width="170">
+</td>
+<td align="center" width="25%">
+<b>工作区安全清理 Pro</b><br>
+订阅制 · ¥2.99/月<br>
+<img src="media/skillpay/workspace-cleanup-pro.png" width="170">
+</td>
+</tr>
+</table>
 
 ### WorkBuddy 技能市场
 
