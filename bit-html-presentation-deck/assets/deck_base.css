@@ -1,0 +1,101 @@
+/* BIT Living Slides 默认基础样式（由 assemble_deck.py 内联；业务自定义 CSS 追加在其后覆盖） */
+:root, [data-theme="t1"] {
+  --page-bg:#E9EEF5; --stage-bg:#F8FAFD; --ink:#16253B; --muted:#56657A;
+  --accent:#1D4E89; --accent2:#9E2A2B; --accent-soft:rgba(29,78,137,.16);
+  --card-bg:#FFFFFF; --card-border:rgba(22,37,59,.12); --grid-line:rgba(22,37,59,.08);
+  --stage-shadow:0 24px 70px rgba(15,28,48,.18);
+}
+[data-theme="t2"] {
+  --page-bg:#E6EFF3; --stage-bg:#F7FBFC; --ink:#12303B; --muted:#4C6B75;
+  --accent:#1F6F8B; --accent2:#B5443A; --accent-soft:rgba(31,111,139,.16);
+  --card-bg:#FFFFFF; --card-border:rgba(18,48,59,.12); --grid-line:rgba(18,48,59,.08);
+  --stage-shadow:0 24px 70px rgba(15,45,55,.16);
+}
+[data-theme="t3"] {
+  --page-bg:#232A35; --stage-bg:#F4F2EE; --ink:#1E2633; --muted:#5C6572;
+  --accent:#2F4F6F; --accent2:#A33B32; --accent-soft:rgba(47,79,111,.16);
+  --card-bg:#FFFFFF; --card-border:rgba(30,38,51,.13); --grid-line:rgba(30,38,51,.08);
+  --stage-shadow:0 24px 70px rgba(0,0,0,.35);
+}
+[data-theme="t4"] {
+  --page-bg:#0B1220; --stage-bg:#111B2E; --ink:#EDF2FA; --muted:#A9B7CC;
+  --accent:#7FA8D9; --accent2:#D96B6B; --accent-soft:rgba(127,168,217,.22);
+  --card-bg:#17243B; --card-border:rgba(169,183,204,.18); --grid-line:rgba(169,183,204,.1);
+  --stage-shadow:0 24px 80px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--page-bg);overflow:hidden;color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+#stage{width:1280px;height:720px;position:fixed;left:50%;top:50%;
+  transform:translate(-50%,-50%);transform-origin:center center;background:var(--stage-bg);
+  border-radius:6px;overflow:hidden;box-shadow:var(--stage-shadow);transition:background .3s ease}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:48px 64px 52px;
+  visibility:hidden;background:var(--stage-bg);color:var(--ink)}
+.slide.active{display:flex;visibility:visible}
+.slide.cover{justify-content:center;padding:70px 88px}
+.kicker{font-size:14px;letter-spacing:.16em;color:var(--accent);font-weight:700;margin-bottom:10px}
+h1{font-size:46px;line-height:1.2;letter-spacing:-.01em}
+h2{font-size:28px;line-height:1.28;margin-bottom:8px;color:var(--ink)}
+.sub{font-size:15px;line-height:1.5;color:var(--muted);margin-bottom:18px}
+h3{font-size:18px;line-height:1.35;margin-bottom:8px;color:var(--ink)}
+p,li{font-size:15px;line-height:1.55}
+ul,ol{padding-left:20px}
+.body{flex:1;min-height:0;display:flex;flex-direction:column}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;min-height:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cols-64{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;min-height:0;flex:1}
+.cols-46{display:grid;grid-template-columns:1fr 1.5fr;gap:20px;min-height:0;flex:1}
+.card,.box,.panel,.kpi{background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;padding:14px 16px}
+.kpi .num{font-size:34px;font-weight:700;color:var(--accent);line-height:1.15;margin:4px 0}
+.kpi .lbl{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--accent-soft);color:var(--accent);margin-right:6px}
+.note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:10px 14px;border-radius:4px;font-size:14px;line-height:1.5}
+.chart,.chart-box{width:100%;height:340px;min-height:220px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card-bg)}
+th,td{border:1px solid var(--card-border);padding:7px 9px;text-align:left;line-height:1.35}
+th{background:var(--accent-soft);color:var(--ink);font-weight:700}
+tr:nth-child(even) td{background:rgba(127,127,127,.04)}
+img.frame-img{max-width:100%;max-height:100%;object-fit:contain;display:block;border:1px solid var(--card-border);border-radius:4px;background:#fff}
+.src,.source{position:absolute;left:64px;right:440px;bottom:18px; /* 右侧避开 #dock 页码条（页数多时 dock 可达 400px+） */font-size:11px;line-height:1.3;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button{font:inherit;cursor:pointer;border:1px solid var(--card-border);background:var(--card-bg);color:var(--ink);border-radius:5px;padding:6px 12px}
+/* 保留状态类说明：.on 高亮态只作用于工具栏小按钮（data-eact 切换按钮、主题圆点）。
+   业务自定义卡片的选中态请自建类（如 .asset-card.on），不要复用裸 .on —— 运行时不再全局染色 */
+button[data-eact].on,.sw.on{background:var(--accent);color:var(--stage-bg);border-color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+#dock{position:fixed;right:18px;bottom:14px;z-index:30;display:flex;align-items:center;gap:6px;
+  background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;padding:5px 8px;box-shadow:0 4px 18px rgba(0,0,0,.12);
+  max-width:420px;flex-wrap:nowrap;overflow:hidden}
+#dock .pnum{width:26px;height:24px;padding:0;font-size:11px;flex:0 0 auto}
+/* 页数 >10：运行时给 #dock 加 .compact，按钮收窄保证单行 */
+#dock.compact{gap:3px;padding:4px 6px}
+#dock.compact .pnum{width:20px;font-size:10px}
+#dock.compact .pnum:not(.cur):not([data-near]):not(.first):not(.last){display:none} /* 省略中间页码，保留首尾+邻近+当前 */
+#pg{font-size:12px;min-width:24px;text-align:center;color:var(--muted)}
+#barWrap{position:fixed;left:0;bottom:0;height:3px;width:100%;background:transparent;z-index:31}
+#bar{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.side-nav{position:fixed;top:50%;transform:translateY(-50%);z-index:30;width:34px;height:56px;padding:0;opacity:.72}
+#sidePrev{left:10px}#sideNext{right:10px}
+.sw-row{display:flex;align-items:center;gap:5px;margin-right:4px}
+.sw{width:18px;height:18px;border-radius:50%;padding:0;border:2px solid transparent}
+.sw.on{border-color:var(--accent)}
+.sw[data-t="t1"]{background:linear-gradient(135deg,#F8FAFD 50%,#1D4E89 50%)}
+.sw[data-t="t2"]{background:linear-gradient(135deg,#F7FBFC 50%,#1F6F8B 50%)}
+.sw[data-t="t3"]{background:linear-gradient(135deg,#F4F2EE 50%,#A33B32 50%)}
+.sw[data-t="t4"]{background:linear-gradient(135deg,#111B2E 50%,#7FA8D9 50%)}
+.modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(6,12,22,.82);
+  align-items:center;justify-content:center;padding:36px}
+.modal.open{display:flex}
+.modal .modal-box{background:var(--card-bg);color:var(--ink);border-radius:10px;padding:16px 18px;
+  max-width:94vw;max-height:92vh;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.modal .modal-head{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:14px;font-weight:600}
+.modal video{max-width:88vw;max-height:80vh;background:#000;border-radius:6px}
+.modal img{max-width:90vw;max-height:82vh;object-fit:contain;background:#fff}
+.modal audio{width:520px;max-width:84vw}
+@media print{
+  body{overflow:visible}
+  #stage{position:static;transform:none!important;width:auto;height:auto;box-shadow:none}
+  .slide{display:flex!important;position:relative;visibility:visible;height:720px;page-break-after:always}
+  #dock,#sidePrev,#sideNext,#barWrap{display:none!important}
+}

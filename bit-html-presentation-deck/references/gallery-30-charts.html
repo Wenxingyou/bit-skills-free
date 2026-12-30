@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>chart-craft × Living Slides — 18 图型动态画廊</title>
+<script src="../assets/echarts.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1220;--gold:#D9B36C;--ink:#E9EDF4;--dim:#8B94A7;--line:rgba(255,255,255,.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:
+  radial-gradient(1400px 600px at 90% -10%, rgba(91,141,239,.10), transparent 60%),
+  linear-gradient(170deg,#0E1626,#0A101C);
+  min-height:100vh;padding:34px 40px 50px;font-family:"Noto Sans SC",sans-serif;color:var(--ink)}
+.hd{margin-bottom:22px}
+.hd .kick{font-size:12px;letter-spacing:.4em;color:var(--gold);margin-bottom:10px}
+.hd h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:34px;letter-spacing:.02em}
+.hd h1 em{font-style:normal;color:var(--gold)}
+.hd .sub{margin-top:10px;font-size:14px;color:var(--dim);font-weight:300;letter-spacing:.05em}
+.hd .rule{width:56px;height:2px;background:var(--gold);margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cell{border:1px solid var(--line);border-top:2px solid var(--gold-dim);border-radius:3px;
+  background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);padding:10px 12px 6px;
+  transition:border-color .3s}
+.cell:hover{border-color:var(--gold)}
+.ctitle{font-size:12.5px;color:var(--gold);letter-spacing:.12em;margin-bottom:2px;
+  font-weight:500}
+.cbox{width:100%;height:172px}
+.ft{margin-top:22px;color:var(--dim);font-size:12.5px;font-weight:300;letter-spacing:.06em;line-height:1.9}
+.ft em{color:var(--gold);font-style:normal}
+</style>
+</head>
+<body>
+<div class="hd">
+  <div class="kick">CHART CRAFT × LIVING SLIDES</div>
+  <h1>30 种图型的<em>动态画廊</em></h1>
+  <div class="rule"></div>
+  <div class="sub">chart-craft 静态规范的 HTML 动态化实现 · 悬停任意图形查看交互 · 部分图型含实时动画</div>
+</div>
+<div class="grid">
+<div class="cell"><div class="ctitle">01 定位散点</div><div id="g_0" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">02 象限图</div><div id="g_1" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">03 饼图</div><div id="g_2" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">04 横条锚点</div><div id="g_3" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">05 韦恩图</div><div id="g_4" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">06 人形图标</div><div id="g_5" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">07 机制示意</div><div id="g_6" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">08 瀑布图</div><div id="g_7" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">09 无框时间线</div><div id="g_8" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">10 子弹图</div><div id="g_9" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">11 哑铃差距图</div><div id="g_10" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">12 斜率变化图</div><div id="g_11" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">13 龙卷风图</div><div id="g_12" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">14 桑基流图</div><div id="g_13" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">15 足球场图</div><div id="g_14" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">16 Mekko 市场地图</div><div id="g_15" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">17 帕累托图</div><div id="g_16" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">18 小倍数图</div><div id="g_17" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">19 水球图</div><div id="g_18" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">20 词云</div><div id="g_19" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">21 日历热力图</div><div id="g_20" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">22 K线图</div><div id="g_21" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">23 雷达图</div><div id="g_22" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">24 漏斗图</div><div id="g_23" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">25 仪表盘</div><div id="g_24" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">26 关系力导向图</div><div id="g_25" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">27 涟漪散点</div><div id="g_26" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">28 旭日图</div><div id="g_27" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">29 箱线图</div><div id="g_28" class="cbox"></div></div>
+<div class="cell"><div class="ctitle">30 甘特图</div><div id="g_29" class="cbox"></div></div>
+
+</div>
+<div class="ft">
+  图型规范与静态实现见 <em>chart-craft</em> 技能（§1–§18）；本页为其动态化对照实现，全部可在 Living Slides 技能生成的 deck 中直接使用。数据均为示意。
+</div>
+<script>
+const pc='pc'; // placeholder context
+const GALLERY=[];
+(function(){ try{ var c=echarts.init(document.getElementById("g_0")); c.setOption((
+function(pc){
+  return {
+    backgroundColor:'transparent',
+    grid:{left:50,right:30,top:20,bottom:40},
+    tooltip:{trigger:'item'},
+    xAxis:{type:'value',name:'代差→',nameLocation:'middle',nameGap:26,
+      min:0,max:10,axisLabel:{color:'#8B94A7',fontSize:10},splitLine:{lineStyle:{color:'rgba(255,255,255,.06)'}}},
+    yAxis:{type:'value',name:'拥挤度→',min:0,max:10,axisLabel:{color:'#8B94A7',fontSize:10},splitLine:{lineStyle:{color:'rgba(255,255,255,.06)'}}},
+    series:[
+      {type:'scatter',symbolSize:16,
+       data:[[8.2,3.1,'标的A'],[6.5,5.5,'标的B'],[4.1,7.2,'标的C'],[2.8,4.5,'标的D'],[7.5,6.8,'标的E']],
+       itemStyle:{color:'#5B8DEF',opacity:.85}},
+      {type:'scatter',symbolSize:30,symbol:'circle',
+       data:[[8.8,2.4,'我方']],
+       itemStyle:{color:'rgba(217,179,108,.15)',borderColor:'#D9B36C',borderWidth:2.5},
+       label:{show:true,formatter:'{c}',position:'right',color:'#D9B36C',fontSize:11}}
+    ]}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_0").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+(function(){ try{ var c=echarts.init(document.getElementById("g_1")); c.setOption((
+function(pc){
+  return {
+    backgroundColor:'transparent',
+    grid:{left:50,right:30,top:20,bottom:40},
+    xAxis:{type:'value',min:0,max:10,axisLabel:{show:false},splitLine:{show:false}},
+    yAxis:{type:'value',min:0,max:10,axisLabel:{show:false},splitLine:{show:false}},
+    markArea:1,
+    series:[
+      {type:'scatter',symbolSize:14,
+       markArea:{itemStyle:{color:'rgba(255,255,255,.04)'},
+         data:[[{coord:[5,5],coord:[10,10]}]]},
+       markLine:{symbol:'none',lineStyle:{color:'rgba(217,179,108,.4)',type:'dashed'},
+         data:[{xAxis:5},{yAxis:5}]},
+       data:[[7.5,7.8,'明星'],[3.2,3.5,'瘦狗'],[7.8,3.2,'现金牛'],[2.9,7.5,'问号']],
+       itemStyle:{color:'#5B8DEF'},
+       label:{show:true,formatter:'{c}',position:'top',color:'#E9EDF4',fontSize:11}}
+    ]}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_1").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+(function(){ try{ var c=echarts.init(document.getElementById("g_2")); c.setOption((
+function(pc){
+  return {backgroundColor:'transparent',
+    tooltip:{trigger:'item'},
+    series:[{type:'pie',radius:['0%','68%'],center:['50%','52%'],
+      itemStyle:{borderRadius:4,borderColor:'#0B1220',borderWidth:2},
+      label:{color:'#8B94A7',fontSize:11},
+      data:[
+        {value:420,name:'北美',itemStyle:{color:'#5B8DEF'}},
+        {value:280,name:'欧洲',itemStyle:{color:'#D9B36C'}},
+        {value:190,name:'亚太',itemStyle:{color:'#3A9B7A'}},
+        {value:110,name:'其他',itemStyle:{color:'#4A63C8'}}]}]}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_2").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+(function(){ try{ var c=echarts.init(document.getElementById("g_3")); c.setOption((
+function(pc){
+  return {backgroundColor:'transparent',
+    grid:{left:90,right:60,top:16,bottom:26},
+    xAxis:{type:'value',axisLabel:{color:'#8B94A7',fontSize:10},splitLine:{show:false}},
+    yAxis:{type:'category',data:['管线A','管线B','管线C'],inverse:true,
+      axisLabel:{color:'#E9EDF4',fontSize:12},axisLine:{show:false},axisTick:{show:false}},
+    series:[
+      {type:'bar',stack:'a',data:[0,0,0],barWidth:16,itemStyle:{color:'transparent'},silent:true},
+      {type:'bar',stack:'a',barWidth:16,
+       data:[{value:500,itemStyle:{color:'#5B8DEF'}},
+             {value:300,itemStyle:{color:'#5B8DEF'}},
+             {value:420,itemStyle:{color:'#5B8DEF'}}]},
+      {type:'bar',stack:'a',barWidth:16,
+       data:[{value:400,itemStyle:{color:'rgba(91,141,239,.30)'}},
+             {value:350,itemStyle:{color:'rgba(91,141,239,.30)'}},
+             {value:280,itemStyle:{color:'rgba(91,141,239,.30)'}}]},
+      {type:'bar',stack:'a',barWidth:16,itemStyle:{color:'transparent'},silent:true,
+       data:[900,1100,1050],label:{show:true,position:'right',color:'#D9B36C',fontSize:10,
+       formatter:'峰值 {c}'}}
+    ]}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_3").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+(function(){ try{ var c=echarts.init(document.getElementById("g_4")); c.setOption((
+function(pc){
+  // ECharts 无原生 venn，用两个透明大圆 graphic 叠加 + graphic 文字
+  return {backgroundColor:'transparent',
+    graphic:{elements:[
+      {type:'circle',shape:{cx:190,cy:150,r:88},style:{fill:'rgba(91,141,239,.45)',stroke:'#5B8DEF',lineWidth:1.5}},
+      {type:'circle',shape:{cx:310,cy:150,r:88},style:{fill:'rgba(217,179,108,.40)',stroke:'#D9B36C',lineWidth:1.5}},
+      {type:'text',style:{text:'靶点X 38',x:140,y:145,fill:'#E9EDF4',fontSize:14,textAlign:'center'}},
+      {type:'text',style:{text:'靶点Y 31',x:360,y:145,fill:'#E9EDF4',fontSize:14,textAlign:'center'}},
+      {type:'text',style:{text:'交集 19',x:250,y:145,fill:'#D9B36C',fontSize:14,textAlign:'center'}}
+    ]}}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_4").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+(function(){ try{ var c=echarts.init(document.getElementById("g_5")); c.setOption((
+function(pc){
+  // pictorialBar + 人形 SVG path（简笔人形）
+  const person='path://M12,2 a4,4 0 1,0 0.001,0 M12,7 c-4,0 -6,3 -6,7 h3 v8 h6 v-8 h3 c0,-4 -2,-7 -6,-7 Z';
+  return {backgroundColor:'transparent',
+    grid:{left:60,right:40,top:30,bottom:34},
+    xAxis:{type:'value',max:20,axisLabel:{show:false},splitLine:{show:false}},
+    yAxis:{type:'category',data:['试验组','对照组'],inverse:true,
+      axisLabel:{color:'#E9EDF4',fontSize:12},axisLine:{show:false},axisTick:{show:false}},
+    series:[{type:'pictorialBar',symbol:person,symbolRepeat:true,symbolSize:[16,26],
+      symbolMargin:3,symbolClip:true,data:[14,8],
+      itemStyle:{color:'#D9B36C'},
+      label:{show:true,position:'right',color:'#8B94A7',fontSize:11}}]}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_5").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+(function(){ try{ var c=echarts.init(document.getElementById("g_6")); c.setOption((
+function(pc){
+  return {backgroundColor:'transparent',
+    series:[{type:'graph',layout:'none',symbolSize:44,
+      roam:false,
+      label:{show:true,color:'#E9EDF4',fontSize:11},
+      edgeSymbol:['circle','arrow'],edgeSymbolSize:8,
+      edgeLabel:{fontSize:10,color:'#8B94A7'},
+      data:[
+        {name:'抗原',x:100,y:150,itemStyle:{color:'#5B8DEF'}},
+        {name:'TCR',x:300,y:100,itemStyle:{color:'#D9B36C'}},
+        {name:'CD3',x:300,y:200,itemStyle:{color:'#3A9B7A'}},
+        {name:'T细胞激活',x:500,y:150,itemStyle:{color:'#C04A58'}}],
+      links:[
+        {source:'抗原',target:'TCR',label:{formatter:'识别'}},
+        {source:'TCR',target:'CD3',label:{formatter:'偶联'}},
+        {source:'CD3',target:'T细胞\n激活',label:{formatter:'信号'}}],
+      lineStyle:{color:'#8B94A7',width:2},
+      itemStyle:{borderColor:'rgba(255,255,255,.25)',borderWidth:1,
+        shadowBlur:0,shadowColor:'transparent'}}]}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_6").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+(function(){ try{ var c=echarts.init(document.getElementById("g_7")); c.setOption((
+function(pc){
+  // 透明占位 + 增量柱
+  const labels=['TAM','患者下沉','渗透率','定价','峰值'];
+  const base=[0,820,1080,1380,0], delta=[820,260,300,320,1380];
+  return {backgroundColor:'transparent',
+    grid:{left:60,right:30,top:24,bottom:30},
+    xAxis:{type:'category',data:labels,axisLabel:{color:'#8B94A7',fontSize:10}},
+    yAxis:{type:'value',axisLabel:{color:'#8B94A7',fontSize:10},splitLine:{lineStyle:{color:'rgba(255,255,255,.06)'}}},
+    series:[
+      {type:'bar',stack:'w',data:base,barWidth:38,itemStyle:{color:'transparent'},silent:true},
+      {type:'bar',stack:'w',data:delta.map((v,i)=>({value:v,
+        itemStyle:{color:i===delta.length-1?'#D9B36C':'#5B8DEF'}})),
+       itemStyle:{borderRadius:[2,2,0,0]},
+       label:{show:true,position:'top',color:'#E9EDF4',fontSize:10}}]}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_7").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+(function(){ try{ var c=echarts.init(document.getElementById("g_8")); c.setOption((
+function(pc){
+  const now=new Date().getTime();
+  const day=86400000;
+  return {backgroundColor:'transparent',
+    grid:{left:40,right:40,top:60,bottom:40},
+    xAxis:{type:'value',min:0,max:24,axisLabel:{formatter:'M{value}',color:'#8B94A7',fontSize:10},
+      splitLine:{lineStyle:{color:'rgba(255,255,255,.06)'}}},
+    yAxis:{type:'category',data:['路径A','路径B'],inverse:true,
+      axisLabel:{color:'#E9EDF4',fontSize:12},axisLine:{show:false},axisTick:{show:false}},
+    series:[
+      {type:'custom',renderItem:(params,api)=>{
+        const cat=api.value(0); const st=api.coord([api.value(1),cat]); const en=api.coord([api.value(2),cat]);
+        const h=api.size([0,1])[1]*0.22;
+        return {type:'rect',shape:{x:st[0],y:st[1]-h,width:Math.max(2,en[0]-st[0]),height:h*2},
+          style:{fill:cat===0?'rgba(91,141,239,.8)':'rgba(217,179,108,.8)',r:4}};},
+       data:[
+         [0, 0, 6,'Ph I'],
+         [0, 8, 20,'Ph II'],
+         [1, 2, 16,'Ph I/II']]}]}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_8").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+(function(){ try{ var c=echarts.init(document.getElementById("g_9")); c.setOption((
+function(pc){
+  const items=[{n:'管线A',v:76,t:90},{n:'管线B',v:58,t:70},{n:'管线C',v:88,t:80}];
+  return {backgroundColor:'transparent',
+    grid:{left:80,right:70,top:16,bottom:26},
+    xAxis:{type:'value',max:120,axisLabel:{show:false},splitLine:{show:false}},
+    yAxis:{type:'category',data:items.map(i=>i.n),inverse:true,
+      axisLabel:{color:'#E9EDF4',fontSize:12},axisLine:{show:false},axisTick:{show:false}},
+    series:[
+      {type:'bar',barWidth:22,silent:true,itemStyle:{color:'rgba(255,255,255,.07)'},
+       data:[120,120,120],z:1},
+      {type:'bar',barWidth:12,z:2,
+       data:items.map(i=>({value:i.v,itemStyle:{color:'#5B8DEF'}}))},
+      {type:'bar',barWidth:22,z:3,silent:true,
+       data:items.map(i=>({value:i.t,itemStyle:{color:'#D9B36C'}}))}]}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_9").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+(function(){ try{ var c=echarts.init(document.getElementById("g_10")); c.setOption((
+function(pc){
+  const items=[{n:'管线A',a:32,b:71},{n:'管线B',a:55,b:62},{n:'管线C',a:70,b:44},{n:'管线D',a:40,b:52}];
+  return {backgroundColor:'transparent',
+    grid:{left:80,right:50,top:16,bottom:30},
+    xAxis:{type:'value',max:100,axisLabel:{color:'#8B94A7',fontSize:10},splitLine:{lineStyle:{color:'rgba(255,255,255,.06)'}}},
+    yAxis:{type:'category',data:items.map(i=>i.n),inverse:true,
+      axisLabel:{color:'#E9EDF4',fontSize:12},axisLine:{show:false},axisTick:{show:false}},
+    series:[
+      {type:'scatter',symbolSize:11,data:items.map(i=>[i.a,i.n]),
+       itemStyle:{color:'rgba(255,255,255,.35)'},z:2},
+      {type:'scatter',symbolSize:13,data:items.map(i=>[i.b,i.n]),
+       itemStyle:{color:'#5B8DEF'},z:3,
+       label:{show:true,position:'right',color:'#8B94A7',fontSize:10,formatter:p=>p.value[0]}},
+      {type:'lines',coordinateSystem:'cartesian2d',z:1,
+       data:items.map(i=>({coords:[[i.a,i.n],[i.b,i.n]]})),
+       lineStyle:{color:'rgba(255,255,255,.25)',width:2,cap:'round'}}]}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_10").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+(function(){ try{ var c=echarts.init(document.getElementById("g_11")); c.setOption((
+function(pc){
+  return {backgroundColor:'transparent',
+    grid:{left:70,right:70,top:26,bottom:34},
+    xAxis:{type:'category',data:['2024','2026'],axisLabel:{color:'#8B94A7',fontSize:11},
+      axisLine:{lineStyle:{color:'rgba(255,255,255,.12)'}}},
+    yAxis:{type:'value',inverse:true,axisLabel:{show:false},splitLine:{show:false}},
+    series:[
+      {type:'line',data:[2,5],lineStyle:{color:'rgba(255,255,255,.30)',width:1.5},
+       itemStyle:{color:'rgba(255,255,255,.30)'},label:{show:true,color:'#8B94A7',fontSize:10,formatter:'C司 {c}'},
+       symbol:'circle',symbolSize:5},
+      {type:'line',data:[4,1],lineStyle:{color:'#D9B36C',width:2.6},
+       itemStyle:{color:'#D9B36C'},label:{show:true,color:'#D9B36C',fontSize:11,
+       formatter:'A司 {c} ↑'},symbol:'circle',symbolSize:7},
+      {type:'line',data:[1,2],lineStyle:{color:'rgba(91,141,239,.6)',width:1.5},
+       itemStyle:{color:'#5B8DEF'},label:{show:true,color:'#5B8DEF',fontSize:10,formatter:'B司 {c}'},
+       symbol:'circle',symbolSize:5}]}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_11").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+(function(){ try{ var c=echarts.init(document.getElementById("g_12")); c.setOption((
+function(pc){
+  const items=[{n:'WACC',lo:-48,hi:52},{n:'永续增长',lo:-36,hi:41},{n:'管线增速',lo:-30,hi:34},{n:'利润率',lo:-26,hi:28}];
+  return {backgroundColor:'transparent',
+    grid:{left:90,right:50,top:16,bottom:30},
+    xAxis:{type:'value',axisLabel:{color:'#8B94A7',fontSize:10},splitLine:{lineStyle:{color:'rgba(255,255,255,.06)'}}},
+    yAxis:{type:'category',data:items.map(i=>i.n),inverse:true,
+      axisLabel:{color:'#E9EDF4',fontSize:12},axisLine:{show:false},axisTick:{show:false}},
+    series:[
+      {type:'bar',barWidth:16,stack:'t',data:items.map(i=>i.lo),itemStyle:{color:'#8C2F26'},
+       label:{show:true,position:'left',color:'#C77B6B',fontSize:9,formatter:p=>p.value}},
+      {type:'bar',barWidth:16,stack:'t',data:items.map(i=>i.hi),itemStyle:{color:'#5B8DEF'},
+       label:{show:true,position:'right',color:'#7EA6F5',fontSize:9,formatter:p=>'+'+p.value}}]}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_12").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+(function(){ try{ var c=echarts.init(document.getElementById("g_13")); c.setOption((
+function(pc){
+  return {backgroundColor:'transparent',
+    series:[{type:'sankey',left:20,top:10,right:70,bottom:10,
+      nodeWidth:12,nodeGap:12,
+      data:[
+        {name:'营收',itemStyle:{color:'#5B8DEF'}},
+        {name:'成本',itemStyle:{color:'#6B7A8C'}},
+        {name:'费用',itemStyle:{color:'#6B7A8C'}},
+        {name:'利润',itemStyle:{color:'#D9B36C'}},
+        {name:'毛利',itemStyle:{color:'#3A9B7A'}}],
+      links:[
+        {source:'营收',target:'成本',value:620},
+        {source:'营收',target:'毛利',value:560},
+        {source:'毛利',target:'费用',value:340},
+        {source:'毛利',target:'利润',value:220}],
+      lineStyle:{color:'gradient',opacity:.35,curveness:.5},
+      label:{color:'#E9EDF4',fontSize:11},
+      emphasis:{focus:'adjacency'}}]}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_13").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+(function(){ try{ var c=echarts.init(document.getElementById("g_14")); c.setOption((
+function(pc){
+  const rows=[{n:'52周区间',lo:35,hi:52},{n:'可比公司',lo:38,hi:56},{n:'先例交易',lo:45,hi:62},{n:'DCF',lo:43,hi:58},{n:'LBO',lo:40,hi:50}];
+  return {backgroundColor:'transparent',
+    grid:{left:90,right:60,top:26,bottom:34},
+    xAxis:{type:'value',min:28,max:68,axisLabel:{color:'#8B94A7',fontSize:10},splitLine:{lineStyle:{color:'rgba(255,255,255,.06)'}}},
+    yAxis:{type:'category',data:rows.map(r=>r.n),inverse:true,
+      axisLabel:{color:'#E9EDF4',fontSize:12},axisLine:{show:false},axisTick:{show:false}},
+    series:[
+      {type:'bar',barWidth:14,stack:'ff',silent:true,
+       data:rows.map(r=>r.lo),itemStyle:{color:'transparent'}},
+      {type:'bar',barWidth:14,stack:'ff',
+       data:rows.map(r=>({value:r.hi-r.lo,
+         itemStyle:{color:r.n==='先例交易'?'rgba(217,179,108,.5)':'rgba(91,141,239,.75)',borderRadius:2}})),
+       label:{show:true,position:'right',color:'#D9B36C',fontSize:10,
+         formatter:p=>'$'+(p.value)}}]}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_14").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+(function(){ try{ var c=echarts.init(document.getElementById("g_15")); c.setOption((
+function(pc){
+  // treemap 近似（面积∝份额）
+  return {backgroundColor:'transparent',
+    series:[{type:'treemap',left:0,right:0,top:0,bottom:0,roam:false,
+      breadcrumb:{show:false},itemStyle:{borderColor:'#0B1220',borderWidth:2,gapWidth:2},
+      label:{color:'#E9EDF4',fontSize:11,formatter:'{b}\n{c}%'},
+      data:[
+        {name:'我方·华东',value:90,itemStyle:{color:'#5B8DEF'}},
+        {name:'A司·华东',value:109,itemStyle:{color:'#2B4A8F'}},
+        {name:'我方·华北',value:70,itemStyle:{color:'#5B8DEF'}},
+        {name:'A司·华北',value:50,itemStyle:{color:'#2B4A8F'}},
+        {name:'其他·华南',value:48,itemStyle:{color:'#3A9B7A'}},
+        {name:'其他·海外',value:31,itemStyle:{color:'#6B7A8C'}}]}]}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_15").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+(function(){ try{ var c=echarts.init(document.getElementById("g_16")); c.setOption((
+function(pc){
+  const names=['因素A','因素B','因素C','因素D','因素E','其他'];
+  return {backgroundColor:'transparent',
+    grid:{left:50,right:50,top:26,bottom:30},
+    xAxis:{type:'category',data:names,axisLabel:{color:'#8B94A7',fontSize:10}},
+    yAxis:[
+      {type:'value',axisLabel:{color:'#8B94A7',fontSize:10},splitLine:{lineStyle:{color:'rgba(255,255,255,.06)'}}},
+      {type:'value',max:100,axisLabel:{show:false},splitLine:{show:false}}],
+    series:[
+      {type:'bar',data:[38,27,16,9,6,4],barWidth:26,
+       itemStyle:{color:'#5B8DEF',borderRadius:[2,2,0,0]},
+       label:{show:true,position:'top',color:'#8B94A7',fontSize:10}},
+      {type:'line',yAxisIndex:1,data:[33,58,79,91,98,100],
+       lineStyle:{color:'#D9B36C',width:2},itemStyle:{color:'#D9B36C'},symbolSize:6,
+       markLine:{silent:true,symbol:'none',lineStyle:{color:'#8C2F26',type:'dashed'},
+         data:[{yAxis:80}],label:{color:'#C77B6B',fontSize:10,formatter:'80%'}}}]}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_16").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+(function(){ try{ var c=echarts.init(document.getElementById("g_17")); c.setOption((
+function(pc){
+  // 简化：4 序列折线共享轴（真实小倍数用 grid 数组，此处单格示意）
+  return {backgroundColor:'transparent',
+    grid:{left:50,right:30,top:30,bottom:30},
+    legend:{data:['产品A','产品B','产品C','产品D'],textStyle:{color:'#8B94A7',fontSize:10},top:0,itemWidth:14},
+    xAxis:{type:'category',data:['Q1','Q2','Q3','Q4','Q1','Q2'],axisLabel:{color:'#8B94A7',fontSize:10}},
+    yAxis:{type:'value',axisLabel:{color:'#8B94A7',fontSize:10},splitLine:{lineStyle:{color:'rgba(255,255,255,.06)'}}},
+    series:[
+      {name:'产品A',type:'line',data:[12,15,19,22,25,24],lineStyle:{color:'#D9B36C',width:2.4},
+       itemStyle:{color:'#D9B36C'},symbolSize:6},
+      {name:'产品B',type:'line',data:[8,13,12,14,16,18],lineStyle:{color:'rgba(91,141,239,.7)',width:1.3},
+       itemStyle:{color:'rgba(91,141,239,.7)'},symbolSize:3},
+      {name:'产品C',type:'line',data:[20,17,15,13,12,10],lineStyle:{color:'rgba(255,255,255,.3)',width:1.3},
+       itemStyle:{color:'rgba(255,255,255,.3)'},symbolSize:3},
+      {name:'产品D',type:'line',data:[5,10,14,18,21,23],lineStyle:{color:'rgba(58,155,122,.6)',width:1.3},
+       itemStyle:{color:'rgba(58,155,122,.6)'},symbolSize:3}]}
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_17").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+// ===== 19 水球图（graphic 正弦波 + 圆形 clip）=====
+(function(){ try{ var c=echarts.init(document.getElementById("g_18")); c.setOption((function(pc){
+  var CX=118, CY=92, R=66;
+  function waveEl(base,amp,ph,color){
+    var pts=[];
+    for(var x=-R;x<=R;x+=6){
+      var y=base+amp*Math.sin(x/13+ph);
+      var half=Math.sqrt(Math.max(0,R*R-(y-CY)*(y-CY)));
+      var lim=Math.min(half, Math.abs(x));
+      pts.push([CX - (x<=0?lim:-lim), y]);
+    }
+    pts.push([CX+R,CY+R],[CX-R,CY+R]);
+    return {type:'polygon',shape:{points:pts},style:{fill:color},z:3};
+  }
+  return {backgroundColor:'transparent',
+    graphic:{elements:[
+      {type:'circle',shape:{cx:CX,cy:CY,r:R},style:{fill:'rgba(91,141,239,.06)',stroke:'rgba(91,141,239,.55)',lineWidth:2},z:1},
+      waveEl(96,6,0,'rgba(91,141,239,.42)'),
+      waveEl(104,7,2.1,'rgba(91,141,239,.62)'),
+      waveEl(112,5,4.2,'rgba(217,179,108,.72)'),
+      {type:'text',style:{text:'68%',x:CX,y:CY,textAlign:'center',textVerticalAlign:'middle',fill:'#E9EDF4',font:'900 24px "Noto Serif SC"'},z:10},
+      {type:'text',style:{text:'进度 68%',x:CX,y:CY+R+14,textAlign:'center',fill:'#8B94A7',font:'300 11px "Noto Sans SC"'},z:10}
+    ]}};
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_18").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+
+// ===== 20 词云（scatter 零号 + label，权重定字号）=====
+(function(){ try{ var c=echarts.init(document.getElementById("g_19")); c.setOption((function(pc){
+  var words=[['管线',30],['估值',27],['DCF',23],['赛道',21],['并购',19],['临床',18],['现金流',17],['壁垒',15],['出海',14],['集采',13],['IND',12],['BLA',11],['渗透率',10],['天花板',9],['协同',8]];
+  // 螺旋摆放：从中心往外，碰撞即换圈
+  var placed=[], els=[];
+  function overlap(x,y,w,h){
+    for(var i=0;i<placed.length;i++){
+      var p=placed[i];
+      if(x<p.x+p.w+6 && x+w+6>p.x && y<p.y+p.h+4 && y+h+4>p.y) return true;
+    }
+    return false;
+  }
+  var cx=190,cy=86;
+  words.forEach(function(w,idx){
+    var fs=Math.max(9,Math.round(w[1]*0.42+4));
+    var wd=fs*w[0].length*1.02;
+    var ang=idx*1.9, r=6;
+    var x,y,tries=0;
+    do{
+      x=cx+Math.cos(ang)*r*2.1-wd/2;
+      y=cy+Math.sin(ang)*r*0.9-fs/2;
+      r+=3.4; ang+=0.9; tries++;
+    }while(overlap(x,y,wd,fs)&&tries<160);
+    placed.push({x:x,y:y,w:wd,h:fs});
+    els.push({type:'text',style:{text:w[0],x:x,y:y,fill:idx%3===0?'#D9B36C':(idx%3===1?'#5B8DEF':'#7A8699'),font:'600 '+fs+'px "Noto Sans SC"'},textAlign:'left',textVerticalAlign:'middle'});
+  });
+  return {backgroundColor:'transparent',graphic:{elements:els}};
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_19").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+
+// ===== 21 日历热力图（calendar+heatmap）=====
+(function(){ try{ var c=echarts.init(document.getElementById("g_20")); c.setOption((function(pc){
+  var data=[]; var base=new Date(2026,9,1).getTime(); var d8=86400000;
+  for(var i=0;i<92;i++){ var v=Math.round(30+40*Math.abs(Math.sin(i/6.5))+Math.random()*18); data.push([echarts.format.formatTime('yyyy-MM-dd',base+i*d8),v]); }
+  return {backgroundColor:'transparent',
+    tooltip:{formatter:function(p){return p.value[0]+' : '+p.value[1];}},
+    visualMap:{show:false,min:20,max:95,calculable:false,
+      inRange:{color:['rgba(91,141,239,.12)','rgba(91,141,239,.55)','#D9B36C']}},
+    calendar:{cellSize:[13,13],range:['2026-10','2026-12'],orient:'horizontal',
+      itemStyle:{color:'transparent',borderColor:'rgba(255,255,255,.05)',borderWidth:1},
+      yearLabel:{show:false},monthLabel:{color:'#8B94A7',fontSize:9},
+      dayLabel:{color:'rgba(139,148,167,.5)',fontSize:8,nameMap:['日','一','二','三','四','五','六']},
+      left:8,right:8,top:18,bottom:4},
+    series:[{type:'heatmap',coordinateSystem:'calendar',data:data,itemStyle:{borderColor:'#0B1220',borderWidth:1}}]};
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_20").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+
+// ===== 22 K线图（candlestick）=====
+(function(){ try{ var c=echarts.init(document.getElementById("g_21")); c.setOption((function(pc){
+  var k=[['26-01',[22,26,20,25]],['26-02',[25,24,21,22]],['26-03',[22,28,22,27]],['26-04',[27,29,25,28]],['26-05',[28,26,24,25]],['26-06',[25,31,25,30]],['26-07',[30,34,29,33]],['26-08',[33,31,28,29]],['26-09',[29,35,28,34]],['26-10',[34,38,32,37]]];
+  var ups=k.map(function(r){return r[1][3]>=r[1][0];});
+  return {backgroundColor:'transparent',
+    grid:{left:44,right:12,top:14,bottom:24},
+    xAxis:{type:'category',data:k.map(function(r){return r[0];}),axisLabel:{color:'#8B94A7',fontSize:9},axisLine:{lineStyle:{color:'rgba(255,255,255,.12)'}}},
+    yAxis:{type:'value',scale:true,axisLabel:{color:'#8B94A7',fontSize:9},splitLine:{lineStyle:{color:'rgba(255,255,255,.06)'}}},
+    dataZoom:[{type:'inside',start:0,end:100}],
+    series:[{type:'candlestick',data:k.map(function(r){return r[1];}),
+      itemStyle:{color:'#C04A58',color0:'#3A9B7A',borderColor:'#C04A58',borderColor0:'#3A9B7A'},
+      markLine:{silent:true,symbol:'none',lineStyle:{color:'#D9B36C',type:'dashed',width:1},data:[{yAxis:30,label:{color:'#D9B36C',fontSize:9,formatter:'目标价'}}]}}]};
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_21").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+
+// ===== 23 雷达图 =====
+(function(){ try{ var c=echarts.init(document.getElementById("g_22")); c.setOption((function(pc){
+  return {backgroundColor:'transparent',
+    radar:{indicator:[{name:'规模',max:100},{name:'增速',max:100},{name:'毛利',max:100},{name:'壁垒',max:100},{name:'团队',max:100},{name:'估值',max:100}],
+      radius:'62%',center:['50%','54%'],splitNumber:3,
+      axisName:{color:'#8B94A7',fontSize:10},
+      splitArea:{areaStyle:{color:['rgba(255,255,255,.02)','rgba(255,255,255,.05)']}},
+      splitLine:{lineStyle:{color:'rgba(255,255,255,.10)'}},
+      axisLine:{lineStyle:{color:'rgba(255,255,255,.10)'}}},
+    series:[{type:'radar',data:[
+      {name:'标的公司',value:[82,74,68,88,76,60],lineStyle:{color:'#D9B36C',width:2.4},itemStyle:{color:'#D9B36C'},areaStyle:{color:'rgba(217,179,108,.20)'},symbolSize:4},
+      {name:'可比均值',value:[64,58,60,52,55,62],lineStyle:{color:'rgba(91,141,239,.6)',width:1.4},itemStyle:{color:'rgba(91,141,239,.6)'},areaStyle:{color:'rgba(91,141,239,.08)'},symbolSize:3}]}]};
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_22").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+
+// ===== 24 漏斗图 =====
+(function(){ try{ var c=echarts.init(document.getElementById("g_23")); c.setOption((function(pc){
+  // 扁平横向分层条（替代默认梯形漏斗——审美红线：默认梯形禁用）
+  var rows=[
+    {n:'全市场',v:100,p:'—'},
+    {n:'目标客群',v:72,p:'72%'},
+    {n:'触达',v:45,p:'63%'},
+    {n:'意向',v:28,p:'62%'},
+    {n:'成交',v:16,p:'57%'}];
+  return {backgroundColor:'transparent',
+    grid:{left:70,right:90,top:8,bottom:8},
+    xAxis:{type:'value',max:100,axisLabel:{show:false},splitLine:{show:false},axisLine:{show:false}},
+    yAxis:{type:'category',data:rows.map(function(r){return r.n;}),inverse:true,
+      axisLabel:{color:'#E9EDF4',fontSize:12},axisLine:{show:false},axisTick:{show:false}},
+    series:[{type:'bar',barWidth:18,data:rows.map(function(r,i){return {value:r.v,
+        itemStyle:{color:i===rows.length-1?'#D9B36C':'rgba(91,141,239,'+(0.85-i*0.14)+')',
+          borderRadius:[0,3,3,0]}};}),
+      label:{show:true,position:'right',color:'#D9B36C',fontSize:11,
+        formatter:function(p){return p.value+'%  up '+rows[p.dataIndex].p;}}}]};
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_23").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+
+// ===== 25 仪表盘 =====
+(function(){ try{ var c=echarts.init(document.getElementById("g_24")); c.setOption((function(pc){
+  return {backgroundColor:'transparent',
+    series:[{type:'gauge',startAngle:210,endAngle:-30,min:0,max:100,radius:'78%',center:['50%','58%'],
+      progress:{show:true,width:12,itemStyle:{color:{type:'linear',x:0,y:0,x2:1,y2:0,colorStops:[{offset:0,color:'#5B8DEF'},{offset:1,color:'#D9B36C'}]}}},
+      axisLine:{lineStyle:{width:12,color:[[1,'rgba(255,255,255,.08)']]}},
+      axisTick:{distance:-12,lineStyle:{color:'rgba(255,255,255,.15)',width:1}},
+      splitLine:{distance:-12,length:6,lineStyle:{color:'rgba(255,255,255,.25)',width:1}},
+      axisLabel:{distance:-26,color:'#8B94A7',fontSize:8},
+      pointer:{show:false},anchor:{show:false},
+      detail:{valueAnimation:true,offsetCenter:[0,'22%'],color:'#D9B36C',fontSize:22,fontWeight:900,formatter:'{value}分'},
+      data:[{value:76}]}]};
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_24").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+
+// ===== 26 关系力导向图 =====
+(function(){ try{ var c=echarts.init(document.getElementById("g_25")); c.setOption((function(pc){
+  return {backgroundColor:'transparent',
+    series:[{type:'graph',layout:'force',roam:false,top:6,bottom:6,left:6,right:6,
+      force:{repulsion:290,edgeLength:[55,95],gravity:.16},
+      label:{show:true,color:'#E9EDF4',fontSize:9,formatter:function(p){return p.name;}},
+      itemStyle:{borderColor:'#0B1220',borderWidth:1},
+      lineStyle:{color:'rgba(255,255,255,.18)',width:1.2,curveness:.12},
+      emphasis:{focus:'adjacency'},
+      data:[
+        {name:'标的公司',symbolSize:34,itemStyle:{color:'#D9B36C'},draggable:true},
+        {name:'客户A',symbolSize:22,itemStyle:{color:'#5B8DEF'},draggable:true},
+        {name:'客户B',symbolSize:18,itemStyle:{color:'#5B8DEF'},draggable:true},
+        {name:'供应商',symbolSize:16,itemStyle:{color:'#3A9B7A'},draggable:true},
+        {name:'竞对1',symbolSize:18,itemStyle:{color:'#C04A58'},draggable:true},
+        {name:'竞对2',symbolSize:14,itemStyle:{color:'rgba(192,74,88,.6)'},draggable:true},
+        {name:'渠道',symbolSize:14,itemStyle:{color:'#6B7A8C'},draggable:true}],
+      links:[
+        {source:'标的公司',target:'客户A'},{source:'标的公司',target:'客户B'},
+        {source:'标的公司',target:'供应商'},{source:'标的公司',target:'渠道'},
+        {source:'竞对1',target:'客户A'},{source:'竞对2',target:'客户B'},
+        {source:'竞对1',target:'竞对2'}]}]};
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_25").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+
+// ===== 27 涟漪散点（effectScatter）=====
+(function(){ try{ var c=echarts.init(document.getElementById("g_26")); c.setOption((function(pc){
+  var pts=[[18,72,830],[32,58,610],[48,66,420],[62,40,300],[74,52,220],[85,30,150],[40,82,240],[55,25,180]];
+  return {backgroundColor:'transparent',
+    grid:{left:46,right:20,top:14,bottom:28},
+    xAxis:{name:'份额%',nameTextStyle:{color:'#8B94A7',fontSize:9},type:'value',min:0,max:100,axisLabel:{color:'#8B94A7',fontSize:9},splitLine:{lineStyle:{color:'rgba(255,255,255,.05)'}}},
+    yAxis:{name:'增速%',nameTextStyle:{color:'#8B94A7',fontSize:9},type:'value',min:0,max:100,axisLabel:{color:'#8B94A7',fontSize:9},splitLine:{lineStyle:{color:'rgba(255,255,255,.05)'}}},
+    series:[
+      {type:'effectScatter',data:pts,symbolSize:function(v){return Math.sqrt(v[2])/3;},
+       rippleEffect:{scale:2.6,brushType:'stroke'},
+       itemStyle:{color:'#D9B36C',shadowBlur:8,shadowColor:'rgba(217,179,108,.6)'},
+       label:{show:true,formatter:function(p){return p.data[2]>=400?p.seriesName:'';},show:false}},
+      {type:'scatter',data:[[50,50]],symbolSize:0,markLine:{silent:true,symbol:'none',
+       lineStyle:{color:'rgba(255,255,255,.14)',type:'dashed'},
+       data:[{xAxis:50},{yAxis:50}],label:{show:false}}}]};
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_26").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+
+// ===== 28 旭日图 =====
+(function(){ try{ var c=echarts.init(document.getElementById("g_27")); c.setOption((function(pc){
+  return {backgroundColor:'transparent',
+    series:[{type:'sunburst',radius:['16%','92%'],center:['50%','52%'],
+      itemStyle:{borderColor:'#0B1220',borderWidth:1.5},
+      label:{show:true,color:'#E9EDF4',fontSize:9,rotate:'radial',minAngle:12,formatter:'{b} {c}'},
+      data:[
+        {name:'药品',children:[
+          {name:'创新药',value:42,itemStyle:{color:'#5B8DEF'}},
+          {name:'仿制药',value:20,itemStyle:{color:'rgba(91,141,239,.45)'}},
+          {name:'原料药',value:12,itemStyle:{color:'rgba(91,141,239,.25)'}}],
+          itemStyle:{color:'#2B4A8F'}},
+        {name:'器械',children:[
+          {name:'IVD',value:16,itemStyle:{color:'#D9B36C'}},
+          {name:'影像',value:10,itemStyle:{color:'rgba(217,179,108,.4)'}}],
+          itemStyle:{color:'#8A6A2F'}},
+        {name:'服务',value:18,itemStyle:{color:'#3A9B7A'}}]}]};
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_27").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+
+// ===== 29 箱线图 =====
+(function(){ try{ var c=echarts.init(document.getElementById("g_28")); c.setOption((function(pc){
+  function box(lo,q1,md,q3,hi){return [lo,q1,md,q3,hi];}
+  return {backgroundColor:'transparent',
+    grid:{left:44,right:14,top:14,bottom:26},
+    xAxis:{type:'category',data:['可比A组','可比B组','标的'],axisLabel:{color:'#8B94A7',fontSize:10},axisLine:{lineStyle:{color:'rgba(255,255,255,.12)'}}},
+    yAxis:{type:'value',scale:true,name:'估值倍数',nameTextStyle:{color:'#8B94A7',fontSize:9},axisLabel:{color:'#8B94A7',fontSize:9},splitLine:{lineStyle:{color:'rgba(255,255,255,.06)'}}},
+    series:[{type:'boxplot',barWidth:26,
+      data:[box(12,18,24,31,42),box(9,15,20,26,35),box(16,22,28,36,50)],
+      itemStyle:{color:'rgba(91,141,239,.18)',borderColor:'#5B8DEF',borderWidth:1.5},
+      markPoint:{symbolSize:26,symbol:'circle',itemStyle:{color:'#D9B36C',shadowBlur:6,shadowColor:'rgba(217,179,108,.7)'},
+        data:[{coord:['标的',50],value:'峰值'}],label:{color:'#0B1220',fontSize:9,fontWeight:700}}}]};
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_28").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+
+// ===== 30 甘特图（custom renderItem）=====
+(function(){ try{ var c=echarts.init(document.getElementById("g_29")); c.setOption((function(pc){
+  return {backgroundColor:'transparent',
+    grid:{left:70,right:30,top:14,bottom:26},
+    xAxis:{type:'value',min:0,max:24,axisLabel:{formatter:'M{value}',color:'#8B94A7',fontSize:9},splitLine:{lineStyle:{color:'rgba(255,255,255,.05)'}}},
+    yAxis:{type:'category',data:['IND申报','Ph I','Ph II','Ph III','NDA'],inverse:true,
+      axisLabel:{color:'#E9EDF4',fontSize:10},axisLine:{show:false},axisTick:{show:false}},
+    series:[{type:'custom',renderItem:function(params,api){
+        var cat=api.value(0); var st=api.coord([api.value(1),cat]); var en=api.coord([api.value(2),cat]);
+        var h=api.size([0,1])[1]*0.24;
+        var col=cat%2===0?'rgba(91,141,239,.8)':'rgba(217,179,108,.8)';
+        return {type:'rect',shape:{x:st[0],y:st[1]-h,width:Math.max(3,en[0]-st[0]),height:h*2,r:4},
+          style:{fill:col},transition:['shape']};},
+      encode:{x:[1,2],y:0},
+      data:[[0,0,8],[0,8,20],[0,18,30],[0,28,42],[0,42,48]]}]};
+})(pc)); GALLERY.push(c); }catch(e){ var t=document.querySelector("#g_29").closest(".cell").querySelector(".ctitle");if(t){t.textContent+=" | ERR:"+String(e.message).slice(0,60);t.style.color="#ff6b6b";} } })();
+
+// 缩放自适应：所有画廊图表 resize
+addEventListener('resize',()=>GALLERY.forEach(c=>c.resize()));
+// 入场后统一触发一次 resize 保证尺寸正确
+addEventListener('load',()=>setTimeout(()=>GALLERY.forEach(c=>c.resize()),100));
+</script>
+</body>
+</html>
