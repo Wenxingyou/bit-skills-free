@@ -1,6 +1,6 @@
 # BIT Skills · 免费技能合集
 
-中文 | [English](README.en.md)
+中文 | [English](README.en.md) | [English-only repo](https://github.com/bitbrostudio/bit-skills-en)
 
 14 个可直接安装的 Agent 技能（[SKILL.md](https://www.workbuddy.cn/docs/workbuddy/Overview) 规范），MIT 许可。覆盖 PPT / 报告生产、写作、自绘图与本地环境工具等日常研究工作流。
 

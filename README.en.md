@@ -1,5 +1,7 @@
 # BIT Skills · Free Agent Skills
 
+[English-only repository](https://github.com/bitbrostudio/bit-skills-en) — the four core skills, fully localized for English users.
+
 [中文](README.md) | English
 
 14 installable Agent skills (SKILL.md format) for report production, writing, charts and local tooling. MIT licensed. The four flagship skills ship **English editions** in [`en/`](en/); the full catalog below is Chinese.
