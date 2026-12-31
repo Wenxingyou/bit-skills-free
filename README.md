@@ -1,7 +1,11 @@
 # BIT Skills · 免费技能合集
 
+中文 | [English](README.en.md)
+
 14 个可直接安装的 Agent 技能（[SKILL.md](https://www.workbuddy.cn/docs/workbuddy/Overview) 规范），MIT 许可。覆盖 PPT / 报告生产、写作、自绘图与本地环境工具等日常研究工作流。
 
+> 四个核心技能另有英文版（`en/` 目录），见 [English](README.en.md)。
+>
 > 本仓库全部为免费版。各技能另有 **Pro 版**（独占章节与工具链：动态叙事九图、QA 工具链、五步提取流程、三档判定表等），购买渠道见 [专业版在哪买](#专业版pro在哪买)。
 
 ## 技能清单

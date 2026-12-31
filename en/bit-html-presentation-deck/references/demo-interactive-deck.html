@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="t4">
+<head>
+<meta charset="UTF-8">
+<title>会动的 PPT — Living Slides</title>
+<script src="../assets/echarts.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 基础 ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--page-bg);overflow:hidden;font-family:"Noto Sans SC",sans-serif;color:var(--ink)}
+#stage{width:1280px;height:720px;position:fixed;left:50%;top:50%;
+  transform:translate(-50%,-50%);transform-origin:center center;
+  background:var(--stage-bg);
+  box-shadow:var(--stage-shadow);
+  border-radius:6px; overflow:hidden;
+  transition:background .45s ease}
+#stage::after{content:""; position:absolute; inset:14px; border:1px solid var(--accent-soft);
+  border-radius:3px; pointer-events:none; z-index:5}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;
+  padding:74px 86px;visibility:hidden}
+.slide.active{display:flex;visibility:visible}
+.slide.active .rise{animation:rise .8s cubic-bezier(.22,.7,.25,1) both}
+.slide.active .rise2{animation:rise .8s .12s cubic-bezier(.22,.7,.25,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* ===== 封面 ===== */
+.cover{justify-content:center}
+.kicker{font-size:15px;letter-spacing:.42em;color:var(--accent);font-weight:500;margin-bottom:26px}
+.cover h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:76px;line-height:1.22;
+  color:var(--ink);letter-spacing:.02em}
+.cover h1 em{font-style:normal;color:var(--accent)}
+.cover .tagline{margin-top:30px;font-size:19px;font-weight:300;color:var(--dim);letter-spacing:.06em}
+.cover .rule{width:64px;height:2px;background:var(--accent);margin:34px 0 0}
+.cover .meta{position:absolute;right:86px;bottom:60px;text-align:right;color:var(--dim);
+  font-size:13px;line-height:1.9;letter-spacing:.08em}
+.orbit{position:absolute;top:-120px;right:-120px;width:430px;height:430px;border-radius:50%;
+  border:1px solid var(--accent-soft);opacity:.7}
+.orbit::after{content:"";position:absolute;inset:44px;border-radius:50%;border:1px solid var(--line)}
+.orbit::before{content:"";position:absolute;inset:96px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, var(--orbit-glow), transparent 65%)}
+
+/* ===== 页头 ===== */
+.head{display:flex;align-items:baseline;gap:18px;margin-bottom:6px}
+.no{font-family:"Noto Serif SC",serif;font-size:54px;color:transparent;
+  -webkit-text-stroke:1px var(--accent-soft);font-weight:900}
+h2{font-family:"Noto Serif SC",serif;font-weight:600;font-size:34px;color:var(--ink);letter-spacing:.02em}
+.lede{font-size:15.5px;color:var(--dim);font-weight:300;margin:10px 0 18px;letter-spacing:.04em}
+.hairline{height:1px;background:linear-gradient(90deg,var(--accent-soft),transparent 70%);margin-bottom:22px}
+.btnrow{display:flex;gap:10px;margin:0 0 14px}
+.btnrow button{font-size:14px;padding:8px 22px;border-radius:2px;cursor:pointer;
+  border:1px solid var(--accent-soft);background:transparent;color:var(--dim);
+  letter-spacing:.14em;transition:all .25s}
+.btnrow button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-wash)}
+#chart{width:1088px;height:400px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.card{border:1px solid var(--line);border-top:2px solid var(--accent);
+  background:var(--card-bg);
+  padding:28px 26px;border-radius:3px}
+.card b{display:block;font-size:17px;font-weight:500;color:var(--ink);margin:12px 0 10px;letter-spacing:.04em}
+.card span{font-size:13.5px;line-height:1.85;color:var(--dim);font-weight:300}
+.card i{font-style:normal;font-family:"Noto Serif SC",serif;color:var(--accent);font-size:13px;letter-spacing:.3em}
+
+/* ===== HUD ===== */
+.hud{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:14px;
+  align-items:center;color:var(--dim);font-size:12.5px;letter-spacing:.22em;z-index:60;
+  opacity:.85;user-select:none}
+.hud .pg{font-family:"Noto Serif SC",serif;color:var(--accent)}
+.bar{position:fixed;left:0;top:0;height:2px;z-index:60;
+  background:linear-gradient(90deg,var(--accent),var(--accent-soft));transition:width .3s ease}
+.hint{position:fixed;right:26px;bottom:22px;color:var(--dim);font-size:12px;
+  letter-spacing:.1em;opacity:.6;z-index:60}
+
+/* ===== 配色切换器 ===== */
+.themes{position:absolute;top:24px;right:30px;display:flex;gap:10px;align-items:center;
+  padding:8px 12px;border:1px solid var(--line);border-radius:999px;
+  background:var(--chip-bg);backdrop-filter:blur(6px);z-index:50}
+.themes .lb{font-size:10px;letter-spacing:.3em;color:var(--dim)}
+.sw{width:26px;height:26px;border-radius:50%;padding:3px;border:1px solid transparent;
+  cursor:pointer;transition:all .2s}
+.sw i{display:block;width:100%;height:100%;border-radius:50%;
+  border:1px solid rgba(128,128,128,.35)}
+.sw:hover{transform:scale(1.12)}
+.sw.on{border-color:var(--accent)}
+
+/* ===== 主题一：浅暖 · 奶咖鎏金 ===== */
+html[data-theme="t1"]{
+  --page-bg:#DDD3C0;
+  --stage-bg:linear-gradient(165deg,#FBF6EA 0%, #F5EFE2 55%, #EFE7D6 100%);
+  --stage-shadow:0 30px 80px rgba(96,78,48,.35), 0 0 0 1px rgba(122,96,52,.15);
+  --ink:#3A2F1E; --dim:#8A7A5C;
+  --accent:#B78A3A; --accent-soft:rgba(183,138,58,.45); --accent-wash:rgba(183,138,58,.10);
+  --line:rgba(122,96,52,.16);
+  --card-bg:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,.15));
+  --orbit-glow:rgba(183,138,58,.30);
+  --chip-bg:rgba(255,255,255,.35);
+}
+/* ===== 主题二：浅冷 · 瓷青雾蓝 ===== */
+html[data-theme="t2"]{
+  --page-bg:#C9D6DD;
+  --stage-bg:linear-gradient(165deg,#F7FAFC 0%, #EAF1F5 55%, #DFE9EE 100%);
+  --stage-shadow:0 30px 80px rgba(43,74,94,.35), 0 0 0 1px rgba(37,90,116,.14);
+  --ink:#1C2B33; --dim:#5F7683;
+  --accent:#25739C; --accent-soft:rgba(37,115,156,.40); --accent-wash:rgba(37,115,156,.08);
+  --line:rgba(37,90,116,.15);
+  --card-bg:linear-gradient(180deg,rgba(255,255,255,.70),rgba(255,255,255,.18));
+  --orbit-glow:rgba(37,115,156,.28);
+  --chip-bg:rgba(255,255,255,.38);
+}
+/* ===== 主题三：深暖 · 曜石绯铜 ===== */
+html[data-theme="t3"]{
+  --page-bg:#120D09;
+  --stage-bg:
+    radial-gradient(1100px 480px at 85% -10%, rgba(200,118,74,.16), transparent 60%),
+    radial-gradient(900px 420px at -5% 110%, rgba(155,80,68,.12), transparent 55%),
+    linear-gradient(160deg,#2A2018 0%, #201811 55%, #191209 100%);
+  --stage-shadow:0 30px 90px rgba(0,0,0,.7), 0 0 0 1px rgba(255,190,140,.10);
+  --ink:#F2E8DC; --dim:#9B8A76;
+  --accent:#C8764A; --accent-soft:rgba(200,118,74,.45); --accent-wash:rgba(200,118,74,.10);
+  --line:rgba(255,214,178,.10);
+  --card-bg:linear-gradient(180deg,rgba(255,214,178,.05),rgba(255,214,178,0));
+  --orbit-glow:rgba(200,118,74,.30);
+  --chip-bg:rgba(42,32,24,.55);
+}
+/* ===== 主题四：深冷 · 墨蓝鎏金（默认） ===== */
+html[data-theme="t4"]{
+  --page-bg:#06090F;
+  --stage-bg:
+    radial-gradient(1200px 500px at 85% -10%, rgba(91,141,239,.14), transparent 60%),
+    radial-gradient(900px 420px at -5% 110%, rgba(217,179,108,.10), transparent 55%),
+    linear-gradient(160deg,#0E1626 0%, #0B1220 55%, #0A101C 100%);
+  --stage-shadow:0 30px 90px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.08);
+  --ink:#E9EDF4; --dim:#8B94A7;
+  --accent:#D9B36C; --accent-soft:rgba(217,179,108,.35); --accent-wash:rgba(217,179,108,.08);
+  --line:rgba(255,255,255,.08);
+  --card-bg:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0));
+  --orbit-glow:rgba(91,141,239,.25);
+  --chip-bg:rgba(14,22,38,.55);
+}
+
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="themes rise" id="themes">
+    <span class="lb">THEME</span>
+    <div class="sw" data-t="t1" title="浅暖 · 奶咖鎏金"><i style="background:linear-gradient(135deg,#F5EFE2 50%,#B78A3A 50%)"></i></div>
+    <div class="sw" data-t="t2" title="浅冷 · 瓷青雾蓝"><i style="background:linear-gradient(135deg,#EAF1F5 50%,#25739C 50%)"></i></div>
+    <div class="sw" data-t="t3" title="深暖 · 曜石绯铜"><i style="background:linear-gradient(135deg,#2A2018 50%,#C8764A 50%)"></i></div>
+    <div class="sw on" data-t="t4" title="深冷 · 墨蓝鎏金"><i style="background:linear-gradient(135deg,#0B1220 50%,#D9B36C 50%)"></i></div>
+  </div>
+  <div class="slide cover active">
+    <div class="orbit"></div>
+    <div class="kicker rise">LIVING SLIDES · INTERACTIVE</div>
+    <h1 class="rise2">会动的 PPT<br>装得下<em>视频</em>与<em>动效</em></h1>
+    <div class="rule rise2"></div>
+    <div class="tagline rise2">单文件 HTML · 可互动图表 · 四套配色 · 深链直达 · 双击即放</div>
+    <div class="meta">BIT SKILLS<br>LIVING SLIDES · v1.1<br>2026</div>
+  </div>
+  <div class="slide">
+    <div class="head rise"><span class="no">02</span><h2>活的图表：数据在指尖</h2></div>
+    <div class="lede rise2">悬停出衍生指标（同比/环比/利润率） · 图例开关 · 年度/季度切换 · 滑块缩放 —— 图面放不下的信息都在交互里</div>
+    <div class="hairline rise2"></div>
+    <div class="btnrow rise2">
+      <button id="bYear" class="on">年 度</button>
+      <button id="bQ">季 度</button>
+    </div>
+    <div id="chart"></div>
+  </div>
+  <div class="slide">
+    <div class="head rise"><span class="no">03</span><h2>动态图型集锦：赛跑与玫瑰</h2></div>
+    <div class="lede rise2">点任一条/扇区 → 右侧下钻出图上看不到的信息：累计增量、排名轨迹、去年份额</div>
+    <div class="hairline rise2"></div>
+    <div style="display:flex;gap:18px">
+      <div id="race" style="width:430px;height:420px"></div>
+      <div id="rose" style="width:400px;height:420px"></div>
+      <div id="drilldown" style="width:290px;height:420px;border:1px solid var(--line);border-top:2px solid var(--accent);padding:16px 14px;background:var(--card-bg)">
+        <div style="font-size:11px;letter-spacing:.28em;color:var(--dim)">CLICK TO DRILL DOWN</div>
+        <div id="drillBody" style="margin-top:12px;font-size:13px;line-height:2;color:var(--ink)">
+          点击左侧任一公司条 →<br/>这里显示它图上看不到的信息：<br/>累计增量 · 最近三轮增速 · 排名轨迹
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="head rise"><span class="no">04</span><h2>为什么它比 PPT 多一代</h2></div>
+    <div class="lede rise2">同样讲故事，载体决定了表达的上限</div>
+    <div class="hairline rise2"></div>
+    <div class="cards rise2">
+      <div class="card"><i>CHART</i><b>活的图表</b><span>ECharts 内嵌，悬停读数、图例开关、滑块缩放、多图联动。观众自己探索数据，而不是看截图。</span></div>
+      <div class="card"><i>MOTION</i><b>视频与动效</b><span>HTML 原生承载 video、canvas 动画与 CSS 动效，内容量不受页数与文件体积的压迫。</span></div>
+      <div class="card"><i>DEPLOY</i><b>双击即放</b><span>单文件交付，双击浏览器即开，深链 #sN 直达任意一页，无头模式可批量导出截图。</span></div>
+    </div>
+  </div>
+</div>
+<div class="bar" id="bar"></div>
+<div class="hud"><span class="pg" id="pg">01</span><span>/ 04</span></div>
+<div class="hint">← → 翻页 · C 换配色 · F 全屏</div>
+<script>
+// ===== 主题系统：4 套配色，图表同步换肤 =====
+const THEMES={
+  t1:{page:'#DDD3C0',bg:'#F5EFE2',ink:'#3A2F1E',dim:'#8A7A5C',accent:'#B78A3A',accent2:'#25739C',
+      line:'rgba(122,96,52,.20)',border:'#F5EFE2',s1:'#B78A3A',s2:'#8F9E4A',s3:'#25739C',s4:'#A85B4B',s5:'#6E5A9E',
+      tip:'rgba(255,252,244,.95)',tipTx:'#3A2F1E',tipLn:'rgba(122,96,52,.30)',axisShadow:'rgba(122,96,52,.05)',
+      s1a:'rgba(183,138,58,.85)',s1b:'rgba(183,138,58,.28)',area:'rgba(183,138,58,.18)',hi:'#D9A84E'},
+  t2:{page:'#C9D6DD',bg:'#EAF1F5',ink:'#1C2B33',dim:'#5F7683',accent:'#25739C',accent2:'#B78A3A',
+      line:'rgba(37,90,116,.20)',border:'#EAF1F5',s1:'#25739C',s2:'#4A9E8F',s3:'#B78A3A',s4:'#9A5B63',s5:'#5B7CB8',
+      tip:'rgba(255,255,255,.95)',tipTx:'#1C2B33',tipLn:'rgba(37,90,116,.30)',axisShadow:'rgba(37,90,116,.05)',
+      s1a:'rgba(37,115,156,.85)',s1b:'rgba(37,115,156,.28)',area:'rgba(37,115,156,.16)',hi:'#3D8CB5'},
+  t3:{page:'#120D09',bg:'#201811',ink:'#F2E8DC',dim:'#9B8A76',accent:'#C8764A',accent2:'#4A9E8F',
+      line:'rgba(255,214,178,.12)',border:'#201811',s1:'#C8764A',s2:'#9B5068',s3:'#4A9E8F',s4:'#B78A3A',s5:'#7A6AAE',
+      tip:'rgba(24,17,11,.94)',tipTx:'#F2E8DC',tipLn:'rgba(255,214,178,.18)',axisShadow:'rgba(255,214,178,.04)',
+      s1a:'rgba(200,118,74,.85)',s1b:'rgba(200,118,74,.28)',area:'rgba(200,118,74,.18)',hi:'#E09562'},
+  t4:{page:'#06090F',bg:'#0B1220',ink:'#E9EDF4',dim:'#8B94A7',accent:'#D9B36C',accent2:'#5B8DEF',
+      line:'rgba(255,255,255,.10)',border:'#0B1220',s1:'#5B8DEF',s2:'#D9B36C',s3:'#3A9B7A',s4:'#C04A58',s5:'#4A63C8',
+      tip:'rgba(16,26,46,.92)',tipTx:'#E9EDF4',tipLn:'rgba(255,255,255,.10)',axisShadow:'rgba(255,255,255,.04)',
+      s1a:'rgba(91,141,239,.9)',s1b:'rgba(91,141,239,.28)',area:'rgba(217,179,108,.20)',hi:'#7EA6F5'}
+};
+let curTheme='t4';
+function applyTheme(t){
+  curTheme=t;
+  document.documentElement.setAttribute('data-theme',t);
+  document.querySelectorAll('.sw').forEach(el=>el.classList.toggle('on',el.dataset.t===t));
+  [chart,race,rose].forEach(c=>c&&c.dispose&&c.dispose());
+  buildChart(); render(); buildRace(); renderRace(); buildRose();
+}
+document.querySelectorAll('.sw').forEach(el=>el.onclick=()=>applyTheme(el.dataset.t));
+// 测试钩子：?theme=t1..t4 指定初始配色（先于图表构建执行）
+const _qt=new URLSearchParams(location.search).get('theme');
+if(_qt&&THEMES[_qt]){
+  curTheme=_qt;
+  document.documentElement.setAttribute('data-theme',_qt);
+  document.querySelectorAll('.sw').forEach(el=>el.classList.toggle('on',el.dataset.t===_qt));
+}
+
+// ===== 居中缩放（必须保留 translate，否则偏左上）=====
+function fit(){
+  const s=Math.min(innerWidth/1280, innerHeight/720);
+  document.getElementById('stage').style.transform='translate(-50%,-50%) scale('+s+')';
+}
+addEventListener('resize',fit); fit();
+
+// ===== 翻页状态机 =====
+const S=[...document.querySelectorAll('.slide')]; let curPage=0;
+function show(i){
+  curPage=Math.max(0,Math.min(S.length-1,i));
+  S.forEach((el,k)=>el.classList.toggle('active',k===curPage));
+  document.getElementById('pg').textContent=String(curPage+1).padStart(2,'0');
+  document.getElementById('bar').style.width=((curPage+1)/S.length*100)+'%';
+}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();show(curPage+1)}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(curPage-1)}
+  else if(e.key==='f'||e.key==='F'){
+    document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  else if(e.key==='c'||e.key==='C'){
+    const order=['t1','t2','t3','t4'];
+    applyTheme(order[(order.indexOf(curTheme)+1)%4]);
+  }
+});
+addEventListener('wheel',e=>{ if(Math.abs(e.deltaY)<18)return; show(e.deltaY>0?curPage+1:curPage-1); },{passive:true});
+const mh=location.hash.match(/^#s(\d+)$/); if(mh) show(parseInt(mh[1],10)-1);
+
+// ===== 可互动图表（页2）=====
+const YEAR={x:['2022','2023','2024','2025','2026'],rev:[820,960,1180,1420,1680],profit:[96,132,188,246,318]};
+const QUARTER={x:['25Q1','25Q2','25Q3','25Q4','26Q1'],rev:[310,348,392,370,432],profit:[52,64,78,71,92]};
+let ds=YEAR, chart=null, race=null, rose=null;
+
+function buildChart(){
+  const T=THEMES[curTheme];
+  chart=echarts.init(document.getElementById('chart'));
+  base={
+    backgroundColor:'transparent',
+    tooltip:{trigger:'axis',backgroundColor:T.tip,borderColor:T.tipLn,
+             textStyle:{color:T.tipTx,fontSize:13},axisPointer:{type:'shadow',shadowStyle:{color:T.axisShadow}},
+             formatter:function(ps){
+               const i=ps[0].dataIndex, x=ds.x[i], rev=ds.rev[i], pf=ds.profit[i];
+               const yoy= i>0 ? ((rev/ds.rev[i-1]-1)*100).toFixed(1)+'%' : '—（基年）';
+               const margin=(pf/rev*100).toFixed(1)+'%';
+               const dRev= i>0 ? '+'+(rev-ds.rev[i-1]) : '—';
+               const dPf = i>0 ? '+'+(pf-ds.profit[i-1]) : '—';
+               return '<b>'+x+'</b><br/>'+
+                 '营收 '+rev+'（同比 '+yoy+'，环比 '+dRev+'）<br/>'+
+                 '利润 '+pf+'（环比 '+dPf+'）<br/>'+
+                 '利润率 <b>'+margin+'</b>'+(i>0?'（上年 '+ (ds.profit[i-1]/ds.rev[i-1]*100).toFixed(1)+'%）':'');
+             }},
+    legend:{data:['营收','利润'],textStyle:{color:T.dim,fontSize:13},top:6,itemWidth:18,itemHeight:10},
+    grid:{left:56,right:26,top:48,bottom:66},
+    xAxis:{type:'category',data:ds.x,axisLabel:{color:T.dim,fontSize:13},
+           axisLine:{lineStyle:{color:T.line}},axisTick:{show:false}},
+    yAxis:{type:'value',name:'百万元',nameTextStyle:{color:T.dim,fontSize:11},
+           axisLabel:{color:T.dim,fontSize:12},splitLine:{lineStyle:{color:T.line,type:'dashed'}}},
+    dataZoom:[{type:'slider',height:18,bottom:6,start:0,end:100,
+               borderColor:T.line,backgroundColor:T.axisShadow,
+               fillerColor:T.s1b,handleStyle:{color:T.accent},
+               textStyle:{color:T.dim,fontSize:10}}],
+    series:[
+      {name:'营收',type:'bar',data:ds.rev,barWidth:44,
+       itemStyle:{borderRadius:[2,2,0,0],
+         color:{type:'linear',x:0,y:0,x2:0,y2:1,
+           colorStops:[{offset:0,color:T.s1a},{offset:1,color:T.s1b}]}},
+       emphasis:{itemStyle:{color:T.hi}}},
+      {name:'利润',type:'line',smooth:true,data:ds.profit,
+       itemStyle:{color:T.accent},lineStyle:{width:2.4,color:T.accent},
+       symbol:'circle',symbolSize:8,
+       areaStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,
+         colorStops:[{offset:0,color:T.area},{offset:1,color:'rgba(0,0,0,0)'}]}}}
+    ]};
+}
+function render(){ if(ds===YEAR){ chart.setOption(base) } else { chart.setOption({xAxis:{data:ds.x},series:[{data:ds.rev},{data:ds.profit}]}) } }
+function mark(){
+  document.getElementById('bYear').classList.toggle('on',ds===YEAR);
+  document.getElementById('bQ').classList.toggle('on',ds===QUARTER);
+}
+document.getElementById('bYear').onclick=()=>{ds=YEAR;mark();render()};
+document.getElementById('bQ').onclick=()=>{ds=QUARTER;mark();render()};
+
+// ===== 柱状赛跑（页3左）=====
+// 每家公司持有 {name, v, hist[]}——排序后名字跟着值走，下钻信息才挂得住
+const RACE=[
+  {name:'A司', v:420, hist:[]},
+  {name:'B司', v:380, hist:[]},
+  {name:'C司', v:300, hist:[]},
+  {name:'D司', v:260, hist:[]},
+  {name:'E司', v:180, hist:[]},
+];
+function buildRace(){
+  const T=THEMES[curTheme];
+  race=echarts.init(document.getElementById('race'));
+  race.setOption({
+    backgroundColor:'transparent',
+    grid:{left:56,right:60,top:16,bottom:16},
+    xAxis:{type:'value',axisLabel:{show:false},splitLine:{show:false},axisLine:{show:false}},
+    yAxis:{type:'category',data:RACE.map(r=>r.name),inverse:true,axisLabel:{color:T.ink,fontSize:15},
+           axisLine:{show:false},axisTick:{show:false}},
+    series:[{type:'bar',data:RACE.map(r=>r.v),realtimeSort:true,barWidth:26,
+      label:{show:true,position:'right',color:T.accent,fontSize:14,
+             formatter:p=>p.value+'M'},
+      itemStyle:{borderRadius:[0,4,4,0],color:T.s1}}]
+  });
+  race.on('click', p=>showDrill(RACE.find(r=>r.name===p.name)));
+}
+function renderRace(){
+  race.setOption({yAxis:{data:RACE.map(r=>r.name)},series:[{data:RACE.map(r=>r.v)}]});
+}
+function raceTick(){
+  RACE.forEach(r=>{ const d=Math.floor(Math.random()*45); r.v+=d; r.hist.push(d); });
+  RACE.sort((a,b)=>b.v-a.v);
+  renderRace();
+}
+setInterval(raceTick,900);
+
+// ===== 下钻侧栏：图上看不到的增量信息 =====
+function showDrill(r){
+  const total=r.v-r.hist.reduce((a,b)=>a+b,0);   // 起始值 = 当前-历史增量之和
+  const last3=r.hist.slice(-3);
+  const growth=last3.length===3 ? ((last3[0]+last3[1]+last3[2])/3).toFixed(0) : '—';
+  // 排名轨迹：每轮结束时按值排的名次
+  const rank = RACE.indexOf(r)+1;
+  const avgTick = r.hist.length ? (r.hist.reduce((a,b)=>a+b,0)/r.hist.length).toFixed(0) : '—';
+  document.getElementById('drillBody').innerHTML =
+    '<b style="font-size:17px">'+r.name+'</b>　<span style="color:var(--dim)">当前 '+r.v+'M</span><br/>'+
+    '起始规模 '+total+'M<br/>'+
+    '累计增量 <b style="color:var(--accent)">+'+(r.v-total)+'M</b>（'+Math.round((r.v/total-1)*100)+'%）<br/>'+
+    '最近一轮 +'+(r.hist[r.hist.length-1]||0)+'M<br/>'+
+    '场均增量 '+avgTick+'M<br/>'+
+    '当前排名 第'+rank+'名<br/>'+
+    '<span style="color:var(--dim);font-size:12px">以上均需点击才能看到——图面上只有当前值一条</span>';
+}
+window.showDrill = showDrill;
+
+// ===== 南丁格尔玫瑰（页3右）=====
+// 玫瑰图数据带"去年份额"——图上只画今年，去年占比只在悬停/点击时出现
+const ROSE_DATA=[
+  {name:'核心业务', value:42, last:48},
+  {name:'增长曲线', value:31, last:22},
+  {name:'新兴市场', value:24, last:16},
+  {name:'并购协同', value:18, last:9},
+  {name:'其他',    value:12, last:15},
+];
+function buildRose(){
+  const T=THEMES[curTheme];
+  rose=echarts.init(document.getElementById('rose'));
+  const sum=ROSE_DATA.reduce((a,b)=>a+b.value,0);
+  rose.setOption({
+    backgroundColor:'transparent',
+    tooltip:{backgroundColor:T.tip,borderColor:T.tipLn,textStyle:{color:T.tipTx,fontSize:13},
+      formatter:p=>{
+        const d=ROSE_DATA.find(x=>x.name===p.name);
+        const sum=ROSE_DATA.reduce((a,b)=>a+b.value,0);
+        const now=(d.value/sum*100).toFixed(1);
+        const delta=(d.value/sum*100-d.last).toFixed(1);
+        const arrow = delta>=0?'↑':'↓';
+        return '<b>'+p.name+'</b><br/>'+
+          '今年占比 '+now+'%<br/>'+
+          '去年占比 '+d.last+'%<br/>'+
+          '变化 '+arrow+' '+Math.abs(delta)+' pct';
+      }},
+    series:[{type:'pie',roseType:'radius',radius:['18%','78%'],center:['50%','52%'],
+      itemStyle:{borderRadius:4,borderColor:T.border,borderWidth:2},
+      label:{color:T.dim,fontSize:12},
+      data:ROSE_DATA.map((d,i)=>({value:d.value,name:d.name,itemStyle:{color:[T.s1,T.s2,T.s3,T.s4,T.s5][i]}}))}]
+  });
+  // 点击扇区 → 下钻侧栏显示份额变化（图上没有的时间维度）
+  rose.on('click', p=>{
+    const d=ROSE_DATA.find(x=>x.name===p.name);
+    const sum=ROSE_DATA.reduce((a,b)=>a+b.value,0);
+    const now=(d.value/sum*100).toFixed(1);
+    const delta=(d.value/sum-d.last).toFixed(1);
+    const dir = delta>=0 ? '↑ 上升' : '↓ 下降';
+    document.getElementById('drillBody').innerHTML =
+      '<b style="font-size:17px">'+d.name+'</b><br/>'+
+      '今年占比 <b style="color:var(--accent)">'+now+'%</b><br/>'+
+      '去年占比 '+d.last+'%<br/>'+
+      '份额变化 '+dir+' '+Math.abs(delta)+' 个百分点<br/>'+
+      '<span style="color:var(--dim);font-size:12px">去年维度只有点开才可见——图面只画今年</span>';
+  });
+}
+
+// ===== 启动 =====
+buildChart(); render(); buildRace(); buildRose();
+
+// 缩放后修正 canvas 交互坐标
+const _f=fit; fit=function(){_f(); [chart,race,rose].forEach(c=>c&&c.resize&&c.resize())}; addEventListener('resize',fit);
+// 测试钩子：?ds=quarter 自动切季度数据
+if(new URLSearchParams(location.search).get('ds')==='quarter'){ds=QUARTER;mark();render();}
+
+</script>
+</body>
+</html>
