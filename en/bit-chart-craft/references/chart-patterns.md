@@ -1,639 +1,657 @@
-# chart-patterns — 图型模式库完整规范
+# chart-patterns — Complete Chart Pattern Library Specification
 
-> SKILL.md 第三节的展开。每种图型给出：何时用、数据形状、三载体适配、完整参数（坐标/色值/字号/防重叠）。
-> 参数默认按方案 B 深藏青系色板（深藏青 1B2A45 为主）；换 方案 A 亮蓝系时按 SKILL.md 第四节的色板映射替换，结构不变。
-> 可运行模板见 `scripts/` 目录，本文与脚本参数一一对应。
+> Expansion of SKILL.md Section 3. For each chart type: when to use, data shape, three-carrier adaptation, full parameters (coordinates / colors / font sizes / anti-overlap).
+> Defaults follow Palette Scheme B (deep navy system, primary `1B2A45`); for Scheme A (bright blue system), swap colors per the SKILL.md Section 4 palette mapping — structure stays the same.
+> Runnable templates live in `scripts/`; parameters here map 1:1 to the scripts.
 
 ---
 
-## 0. 图型选择表（先对表，再动手）
+## 0. Chart Selection Table (consult before you draw)
 
-| 你手上的数据 | 图型 | 禁用 |
+| Your data | Chart | Do NOT use |
 |---|---|---|
-| 两个**定性维度**给多个对象定位（领先性×拥挤度、创新度×市场） | 定位散点图（§1） | 柱状图（暗示精确测量） |
-| 两个维度、只讲象限语义、点位少或不重要 | 象限图简化版（§2） | — |
-| 占比构成，≤5 类，有绝对值（金额/人数） | 饼图（§3） | ≥6 类（改横条）；占比差 <5%（读不出） |
-| 左"事实"右"预测"的锚定叙事（已获批销售→市场空间） | 横条锚点图（§4） | 左右混在一张坐标系里 |
-| 两/三集合交叠（靶点共表达、机制交集、能力重叠） | 韦恩图（§5） | 四集合（画不清） |
-| 人群规模/亚组占比示意（患者数、覆盖率） | 人形图标（§6） | 用面积编码人数（面积≠线性人数，易夸大） |
-| 通路/结构/流程，无文献原图可放 | 机制示意（§7） | 把示意图画成带数据坐标的图 |
-| 存量→增量拆解→峰值（市场空间搭建、成本拆解） | 瀑布图（§8） | 增量项 ≤3（超了读不动）；无来源的精确拆分 |
-| 多路径/多方案的时间进展与热度消长 | 无框时间线/泳道图（§9） | 给事件加白色底框（头号美观杀手）；单一路径（改普通时间线） |
+| Positioning multiple objects on two **qualitative** dimensions (leadership × crowding, innovation × market) | Positioning scatter (§1) | Bar chart (implies precise measurement) |
+| Two dimensions, quadrant semantics only, few or unimportant points | Simplified quadrant (§2) | — |
+| Composition shares, ≤5 categories, with absolute values (amount / headcount) | Pie chart (§3) | ≥6 categories (use horizontal bars); share gaps <5% (unreadable) |
+| Anchored narrative: left "fact" → right "forecast" (approved sales → market space) | Horizontal anchor bar (§4) | Mixing fact and forecast in one coordinate system |
+| Two/three-set overlap (target co-expression, mechanism intersection, capability overlap) | Venn diagram (§5) | Four sets (cannot draw cleanly) |
+| Population size / subgroup share illustration (patient counts, coverage) | Human icons (§6) | Encoding counts by area (area is not linear in count; exaggerates) |
+| Pathway / structure / process, no original literature figure available | Mechanism schematic (§7) | Turning the schematic into a chart with data axes |
+| Stock → incremental decomposition → peak (market sizing, cost breakdown) | Waterfall (§8) | ≤3 increments (harder to read); precise splits without a source |
+| Time progress and heat of multiple paths / solutions | Frameless timeline / swimlane (§9) | White background boxes on events (the #1 aesthetic killer); single path (use a plain timeline) |
 
-**通用免责**：定性排序数据必须在图内或图旁写免责行，例：`点位为定性排序、非精确测量`。预测数据必须标"分析师预测，非事实"。
+**General disclaimer**: qualitative ranking data must carry a disclaimer line inside or beside the chart, e.g. `Points are qualitative rankings, not precise measurements`. Forecast data must be labeled "analyst estimate, not fact".
 
 ---
 
-## 1. 定位散点图
+## 1. Positioning Scatter
 
-**何时用**：两个定性维度给多个对象定位，主角要跳出。典型：竞争定位（代际领先性×竞争拥挤度）。
+**When to use**: position multiple objects on two qualitative dimensions, with one protagonist that must stand out. Typical: competitive positioning (generational leadership × competitive crowding).
 
-**数据形状**：每个对象一个点 `(x, y, 主标签, 副标签, 分组色, 标签方位)`。x/y 是 0–10 的定性刻度，**无物理单位**——所以必须去刻度、必须免责。
+**Data shape**: one point per object `(x, y, main label, sub label, group color, label position)`. x/y are 0–10 qualitative scales with **no physical units** — hence no axis ticks and a mandatory disclaimer.
 
-**matplotlib 完整参数**（模板：`scripts/positioning_scatter.py`）：
+**Full matplotlib parameters** (template: `scripts/positioning_scatter.py`):
 
 ```
 fig      figsize=(10, 7), dpi=200
-axes     fig.add_axes([0.085, 0.16, 0.905, 0.80])   # 左留 8.5% 给 y 轴标签
-xlim/ylim (0, 10)，ax.set_xticks([]) ax.set_yticks([])  # 定性轴无刻度
-spines   全部 set_color('#DDE2E4')
-网格      axvline/axhline 每 1 单位，color='#e3e9f5', lw=0.6, zorder=1
+axes     fig.add_axes([0.085, 0.16, 0.905, 0.80])   # left 8.5% reserved for y-axis labels
+xlim/ylim (0, 10), ax.set_xticks([]) ax.set_yticks([])  # qualitative axes, no ticks
+spines   all set_color('#DDE2E4')
+grid     axvline/axhline every 1 unit, color='#e3e9f5', lw=0.6, zorder=1
 ```
 
-**象限底色**（alpha=0.55，zorder=0，先画底色再画点）：
+**Quadrant tints** (alpha=0.55, zorder=0, draw tints before points):
 
-| 区 | 语义 | 色 |
+| Zone | Semantics | Color |
 |---|---|---|
-| 右上（高领先×高拥挤） | 红海竞争 | `#fdecec` + 象限文字 `#a03c34` |
-| 右下（高领先×低拥挤） | 目标区/蓝海 | `#eef7ee` + 象限文字 `#2c7a3f` |
-| 其余两区 | 中性 | `#f4f7fa` |
+| Top-right (high leadership × high crowding) | Red-ocean competition | `#fdecec` + quadrant text `#a03c34` |
+| Bottom-right (high leadership × low crowding) | Target zone / blue ocean | `#eef7ee` + quadrant text `#2c7a3f` |
+| Other two zones | Neutral | `#f4f7fa` |
 
-象限文字放角部内侧（如 `ax.text(5.15, 9.55, ...)` fontsize=11），一句话写清"维度组合→结论"。
+Quadrant text sits just inside the corner (e.g. `ax.text(5.15, 9.55, ...)` fontsize=11), one line stating "dimension combination → conclusion".
 
-**点位绘制**：
-
-```
-普通对象  ax.scatter([x],[y], s=200, color=分组色, edgecolors='white', linewidths=1.5, zorder=5)
-主角      两层叠加：
-          ① s=340, color=NAVY, edgecolors='white', linewidths=2, zorder=5
-          ② s=340, color='none', edgecolors=GOLD(EC8C1C), linewidths=2.2, zorder=6
-```
-
-分组色（方案 B 深藏青系）：主角 NAVY `1B2A45`、次级分组浅蓝 `7FB3E8`、参考组灰 `9AA7B5`。
-
-**标签防重叠**：每个点带 `label_pos ∈ {above, below, right}` 三选一：
+**Point drawing**:
 
 ```
-above: ax.text(x, y+0.30, 主标签, fontsize=12, bold, ha='center', va='bottom')
-       ax.text(x, y+0.70, 副标签, fontsize=9, color='#6B7A8C')
-below: ax.text(x, y-0.30, 主标签, fontsize=11.5, bold, va='top')
-       ax.text(x, y-0.68, 副标签, fontsize=9)
-right: ax.text(x+0.30, y+0.10, 主标签, fontsize=11.5, bold, ha='left')
-       ax.text(x+0.30, y-0.28, 副标签, fontsize=9)
+Ordinary object  ax.scatter([x],[y], s=200, color=group color, edgecolors='white', linewidths=1.5, zorder=5)
+Protagonist      two stacked layers:
+                 ① s=340, color=NAVY, edgecolors='white', linewidths=2, zorder=5
+                 ② s=340, color='none', edgecolors=GOLD(EC8C1C), linewidths=2.2, zorder=6
 ```
 
-布局规则：点在图左半 → right；上半区 → below；下半区/主角 → above。**画完目检相邻点标签是否交叠**，交叠就换方位。
+Group colors (Scheme B, deep navy): protagonist NAVY `1B2A45`, secondary group light blue `7FB3E8`, reference group gray `9AA7B5`.
 
-**主角引线**：`ax.annotate('', xy=(主角x, 主角y), xytext=(偏移点), arrowprops=dict(arrowstyle='->', color=GOLD, lw=1.6))` + 结论短句（GOLD、bold、fontsize=11）放在引线起点侧。
+**Label anti-overlap**: each point carries `label_pos ∈ {above, below, right}`:
 
-**图例**：`fig.text` 手排在 axes 下方（leg_y≈-0.135 相对 axes 位置），一行：`■ 主角`、`● 分组1`、`● 分组2`。图例下方紧跟免责行（fontsize=9, 灰 `#6B7A8C`）：`点位为定性排序、非精确测量；…（数据时点）`。
+```
+above: ax.text(x, y+0.30, main label, fontsize=12, bold, ha='center', va='bottom')
+       ax.text(x, y+0.70, sub label, fontsize=9, color='#6B7A8C')
+below: ax.text(x, y-0.30, main label, fontsize=11.5, bold, va='top')
+       ax.text(x, y-0.68, sub label, fontsize=9)
+right: ax.text(x+0.30, y+0.10, main label, fontsize=11.5, bold, ha='left')
+       ax.text(x+0.30, y-0.28, sub label, fontsize=9)
+```
 
-**HTML 适配**：同结构改内联 SVG——象限底色用 `<rect>`，点位用 `<circle>`（主角加金描边圈），标签用 `<text>`。viewBox 建议 800×560。字号换算：matplotlib 12pt ≈ SVG 15–16px（按 10in 宽渲染）。
+Layout rule: point in the left half → `right`; upper half → `below`; lower half / protagonist → `above`. **After drawing, visually check neighboring labels for collisions**; change position if they collide.
+
+**Protagonist callout**: `ax.annotate('', xy=(protagonist x, protagonist y), xytext=(offset point), arrowprops=dict(arrowstyle='->', color=GOLD, lw=1.6))` + a short conclusion (GOLD, bold, fontsize=11) placed on the callout origin side.
+
+**Legend**: hand-laid out with `fig.text` below the axes (leg_y≈-0.135 in axes-relative position), one row: `■ Protagonist`, `● Group 1`, `● Group 2`. Disclaimer line directly below the legend (fontsize=9, gray `#6B7A8C`): `Points are qualitative rankings, not precise measurements; … (data as of …)`.
+
+**HTML adaptation**: same structure as inline SVG — quadrant tints as `<rect>`, points as `<circle>` (protagonist gets a gold stroke ring), labels as `<text>`. Suggested viewBox 800×560. Font conversion: matplotlib 12pt ≈ SVG 15–16px (rendered at 10in width).
 
 ---
 
-## 2. 象限图（简化版）
+## 2. Quadrant Chart (Simplified)
 
-**何时用**：只要象限语义（"我们在蓝海"），点位少或不重要，不需要逐对象标签。
+**When to use**: you only need the quadrant semantics ("we are in the blue ocean"), points are few or unimportant, no per-object labels needed.
 
-做法：§1 的底色+轴标签+象限文字三件套，点位只放 2–4 个（主角+少量参照），省略副标签与引线。其余参数同 §1。
+Method: the §1 trio of tint + axis labels + quadrant text; place only 2–4 points (protagonist + a few references), omit sub labels and callouts. All other parameters as §1.
 
-**载体提醒**：PPT 上象限图常与文字结论同页——图占左 60%，右 40% 放结论文字，图不再自带大标题（标题由页面标题承担）。
-
----
-
-## 3. 饼图（PIL）
-
-**何时用**：占比构成，≤5 类（三类以上每类都要能在图例里读到绝对值）。
-
-**PIL 完整参数**（模板：`scripts/pie_chart.py`）：
-
-```
-超采样    SS=2，画布 W×H 逻辑尺寸 ×SS 绘制，最后 resize((W,H), LANCZOS)
-白底      Image.new("RGB", (W*SS, H*SS), (255,255,255))
-字体      msyhbd.ttc（粗）/ msyh.ttc（常规），字号必须 ×SS
-饼区      圆心 (210*SS, 200*SS)，R=150*SS（1000×400 画布示例）
-起始角    start=-90（12 点方向），逐扇区 pieslice
-标签      扇区中点角 mid=radians(start+sweep/2)，半径 R*0.62 处放百分比
-          白字/深字按扇区底色明度切换（深底白字，浅底深字 1B2A45）
-描边      最后 d.ellipse 画一圈 width=3*SS 白描边，扇区间留白缝
-图例      右侧 x=430*SS 起，行距 56*SS，整组垂直居中：
-          ly0 = (H*SS - n*row_h) // 2
-          每行：20*SS 宽色块 + "名称  绝对值（百分比）"，字号 15.5*SS
-```
-
-**色板顺序**（方案 B 深藏青系，按占比从大到小）：`1B2A45 → 0B6E99 → 5B9BD5 → 9FB4CC`（深到浅）。方案 A 亮蓝系用 `3260E1 → 1A3A8F → 7A9BE0 → E3E6EB`。
-
-**禁**：3D 饼、爆炸扇区、超过 5 类、无绝对值的纯百分比饼（读者无法判断量级）。
-
-**HTML 适配**：优先改横条图（§4 变体）；确需饼形用 SVG `<path>` arc 或 conic-gradient，禁用 canvas（离线单文件可读性差）。
+**Carrier note**: on slides a quadrant chart often shares the page with the text conclusion — chart occupies the left 60%, conclusion text the right 40%; the chart carries no large title (the page title covers it).
 
 ---
 
-## 4. 横条锚点图（左事实 + 右预测）
+## 3. Pie Chart (PIL)
 
-**何时用**：叙事结构是"已发生的事实（锚）→ 预测的空间"，一屏放下，超宽横条。典型：已获批产品销售 → 目标市场空间。
+**When to use**: composition shares, ≤5 categories (with three or more categories, every slice's absolute value must be readable from the legend).
 
-**matplotlib 完整参数**（模板：`scripts/sales_anchor.py`）：
+**Full PIL parameters** (template: `scripts/pie_chart.py`):
 
 ```
-fig      figsize=(11.6, 2.0), dpi=200, facecolor='white'   # 超宽横条，适配 PPT 全宽
-左 ax    fig.add_axes([0.175, 0.06, 0.33, 0.78])
-         barh：ys=[n-1,...,0] 自上而下，height=0.5
-         条端数值：ax.text(v+1.0, yy, 数值, fontsize=12, bold, va='center')
-         yticklabels fontsize=9.5；xlim 留 25% 余量给端值；xticks 全去
-         spines 全隐藏；tick_params(axis='y', length=0)
-         小标题 fig.text(0.02, 0.93, ...) fontsize=11.5 bold
-分隔线    fig.add_artist(plt.Line2D([0.545, 0.545], [0.08, 0.92], color='#DDE2E4', lw=1))
-右 ax    fig.add_axes([0.575, 0.05, 0.41, 0.82]) + axis('off')，纯文字排版：
-         小标题（bold 11.5，NAVY）→ 现状行（10，灰 6B7A8C）
-         → 预测大数（16，bold，强调色 00A3E0）→ 旁注 CAGR（10.5 bold 同色）
-         → 尾注（10，2B3138）
+Supersampling SS=2, draw at logical W×H × SS, final resize((W,H), LANCZOS)
+White bg     Image.new("RGB", (W*SS, H*SS), (255,255,255))
+Fonts        msyhbd.ttc (bold) / msyh.ttc (regular); font sizes must be × SS
+Pie area     center (210*SS, 200*SS), R=150*SS (example for 1000×400 canvas)
+Start angle  start=-90 (12 o'clock), per-slice pieslice
+Labels       slice mid-angle mid=radians(start+sweep/2), percentage at radius R*0.62
+             white or dark text by slice background brightness (dark bg → white text,
+             light bg → dark text 1B2A45)
+Stroke       final d.ellipse ring width=3*SS white stroke, leaving white gaps between slices
+Legend       from x=430*SS on the right, row height 56*SS, group vertically centered:
+             ly0 = (H*SS - n*row_h) // 2
+             each row: 20*SS color chip + "Name  absolute (percentage)", fontsize 15.5*SS
 ```
 
-**语义分工**：左区只放**已发生事实**（深藏青条为主色，仅 1 条可用强调蓝）；右区**必须**自带"分析师预测，非事实"字样在小标题里。
+**Palette order** (Scheme B deep navy, largest share first): `1B2A45 → 0B6E99 → 5B9BD5 → 9FB4CC` (dark to light). Scheme A bright blue: `3260E1 → 1A3A8F → 7A9BE0 → E3E6EB`.
 
-**禁**：左右共用坐标系；右区出现无来源的精确数字（预测要标来源或区间）。
+**Forbidden**: 3D pies, exploded slices, more than 5 categories, pure-percentage pies without absolute values (readers cannot judge magnitude).
+
+**HTML adaptation**: prefer a horizontal bar chart (§4 variant); if a pie is truly needed use SVG `<path>` arcs or conic-gradient — no canvas (poor readability in offline single-file HTML).
 
 ---
 
-## 5. 韦恩图（slidep DSL 直绘）
+## 4. Horizontal Anchor Bar (Left Fact + Right Forecast)
 
-**何时用**：两/三集合交叠（靶点共表达、机制交集）。元素少（≤3 圆 + 标签 + 注脚），DSL 直绘优于出图。
+**When to use**: the narrative is "what already happened (anchor) → forecast space", fits one screen as an extra-wide horizontal bar. Typical: approved product sales → target market space.
 
-**slidep DSL 完整参数**（源自某项目 P12 实战）：
+**Full matplotlib parameters** (template: `scripts/sales_anchor.py`):
 
 ```
-容器      <Box style={{position:'relative', width:'100%', height:150}}>
-圆 A      position:absolute, top:6, left:115, width:120, height:120,
-          borderRadius:60（=直径一半，成正圆）, background:'#0B6E99', opacity:0.55
-圆 B      同尺寸，left:190（与 A 交叠 45=直径的 37.5%，两圆交叠区可读）,
-          background:'#1B2A45', opacity:0.55
-标签      position:absolute 落在各自圆非交叠侧（A 左半、B 右半），
-          fontSize:16, bold；深底圆用白字、浅底圆用深字
-旁注      左右两侧各放"单靶点漏 X"说明（fontSize:12.5, color:'#6B7A8C'）
-注脚      必须在画布外（容器下方）：「机制示意，非实测联合表达谱」
-          ——韦恩图是示意，不写注脚会被读者当数据图
+fig       figsize=(11.6, 2.0), dpi=200, facecolor='white'  # extra-wide bar, full slide width
+left ax   fig.add_axes([0.175, 0.06, 0.33, 0.78])
+          barh: ys=[n-1,...,0] top-down, height=0.5
+          value at bar end: ax.text(v+1.0, yy, value, fontsize=12, bold, va='center')
+          yticklabels fontsize=9.5; xlim leaves 25% headroom for end values; drop all xticks
+          hide all spines; tick_params(axis='y', length=0)
+          subplot title fig.text(0.02, 0.93, ...) fontsize=11.5 bold
+divider   fig.add_artist(plt.Line2D([0.545, 0.545], [0.08, 0.92], color='#DDE2E4', lw=1))
+right ax  fig.add_axes([0.575, 0.05, 0.41, 0.82]) + axis('off'), pure text layout:
+          subtitle (bold 11.5, NAVY) → current-state line (10, gray 6B7A8C)
+          → forecast headline number (16, bold, accent 00A3E0) → CAGR side note (10.5 bold same color)
+          → footnote (10, 2B3138)
 ```
 
-**三圆变体**：三角顶点布局，交叠率控制在 30–40%，中间交集区放核心标签；>3 圆放弃，改表格。
+**Semantic split**: the left zone holds **only facts that already happened** (deep-navy bars, at most one accent-blue bar allowed); the right zone **must** carry the words "analyst estimate, not fact" in its subtitle.
 
-**PPT/HTML 适配**：元素 >8 个或要精确交叠面积时改 matplotlib/PIL 出 PNG；纯示意优先 DSL（可编辑、无位图发虚）。
+**Forbidden**: sharing one coordinate system between left and right; precise unsourced numbers in the forecast zone (forecasts must cite a source or a range).
+---
+
+## 5. Venn Diagram (drawn directly in slidep DSL)
+
+**When to use**: two/three-set overlap (target co-expression, mechanism intersection). Few elements (≤3 circles + labels + footnote) — direct DSL drawing beats exporting an image.
+
+**Full slidep DSL parameters** (from a real project P12):
+
+```
+Container  <Box style={{position:'relative', width:'100%', height:150}}>
+Circle A   position:absolute, top:6, left:115, width:120, height:120,
+           borderRadius:60 (= half the diameter → true circle), background:'#0B6E99', opacity:0.55
+Circle B   same size, left:190 (overlaps A by 45 = 37.5% of diameter, overlap stays readable),
+           background:'#1B2A45', opacity:0.55
+Labels     position:absolute on each circle's non-overlapping side (A left half, B right half),
+           fontSize:16, bold; white text on dark circle, dark text on light circle
+Side notes "Single target misses X" on both sides (fontSize:12.5, color:'#6B7A8C')
+Footnote   MUST be outside the canvas (below the container): "Mechanism schematic,
+           not a measured joint-expression profile"
+           — a Venn is a schematic; without the footnote readers take it for data
+```
+
+**Three-circle variant**: triangular vertex layout, overlap ratio kept at 30–40%, core label in the central intersection; beyond 3 circles give up and use a table.
+
+**PPT/HTML adaptation**: if there are >8 elements or you need exact overlap areas, export PNG via matplotlib/PIL; for pure schematics prefer DSL (editable, no bitmap blur).
 
 ---
 
-## 6. 人形图标（PIL）
+## 6. Human Icons (PIL)
 
-**何时用**：人群规模示意——患者总数、亚组占比、覆盖率。一个"人"=固定人数（图例写明，如 1 人 = 100 万）。
+**When to use**: population-size illustration — total patients, subgroup share, coverage rate. One "person" = fixed headcount (stated in the legend, e.g. 1 person = 1 million).
 
-**PIL 完整参数**：
+**Full PIL parameters**:
 
 ```
-超采样    SS=4（小图形边缘要求高）
-单人形    头：d.ellipse 直径 ≈ 0.30×单元高
-         身：d.rounded_rectangle 宽≈0.52×单元高，radius≈0.18×单元高
-         ⚠ 不画手（实战反馈：手伸出来观感差）
-排布      行优先网格，行距=单元高×1.25；填色=目标组强调色，未选中组=浅灰 #E3E6EB
-高亮      目标组用主色，对照组用浅灰——不做红绿对比
-标注      图内或图旁写清"1 人 = XX 万"换算，否则面积编码会被误读
+Supersampling SS=4 (small shapes need crisp edges)
+Single icon  head: d.ellipse diameter ≈ 0.30× unit height
+             body: d.rounded_rectangle width ≈ 0.52× unit height, radius ≈ 0.18× unit height
+             ⚠ no arms (field feedback: arms look bad)
+Layout       row-major grid, row pitch = unit height × 1.25; fill = target group accent color,
+             unselected groups = light gray #E3E6EB
+Highlight    target group in primary color, control group light gray — no red/green contrast
+Annotation   state "1 person = XX" conversion inside or beside the chart, or the
+             area encoding will be misread
 ```
 
-**禁**：用部分填充的人形表示小数（半个圈画不清，改数字）；人形>50 个（改条形图）。
+**Forbidden**: partially filled icons for fractions (half a circle is unreadable — use numbers); more than 50 icons (switch to a bar chart).
 
 ---
 
-## 7. 机制示意
+## 7. Mechanism Schematic
 
-**何时用**：通路/结构/流程，且无文献原图可放（过 通用 三条不要配图判据第②条：我方自建的对比/机制框架不配原图，配自绘概念图）。
+**When to use**: pathway / structure / process, with no original literature figure available (passes the third "no-figure" criterion of the general rules: self-built comparison/mechanism frameworks get a self-drawn concept diagram, not an original figure).
 
-**规则**：
-1. **只画关系，不画数据**——无坐标轴、无刻度、无精确数字；出现数字即变成数据图，要过 §1–§4 的规范。
-2. **编号步骤**：流程类用 ①②③ 圆形编号（DSL：24×24 Box + borderRadius 12 + 白字），每步一句话。
-3. **口径注脚**必写：「机制示意」或「示意图，非实测」，放画布外。
-4. 元素 ≤8 个走 DSL 直绘；>8 个或含曲线箭头改 matplotlib/PIL 出 PNG。
-5. 颜色语义：主角/通路主色用项目主色（NAVY/品牌蓝），抑制/负反馈用灰，**不用红绿**。
-
----
-
-## 8. 瀑布图（存量 → 增量拆解 → 峰值）
-
-**何时用**：叙事结构是"一个存量锚 + 若干增量驱动 = 一个峰值"，让读者看到峰值由哪几块乐观假设搭成。典型：市场空间测算（存量销售 → 替代 → 拓展 → 定价 → 峰值）。
-
-**数据形状**：有序列表 `(标签, 数值, 类型)`，类型 ∈ {anchor 存量锚, up 正增量, down 负增量, total 总量}；可选参考区间带 `(lo, hi, 标注)`。
-
-**matplotlib 完整参数**（模板：`scripts/waterfall_chart.py`）：
-
-```
-fig      figsize=(11.6, 5.4) 全页 / (6.2, 4.8) 半页，dpi=100，底色 #FBFCFE
-布局     GAP=0.30 柱间距，BAR_W=0.62 柱宽；axes fig.add_axes([0.06, 0.14, 0.91, 0.76])
-坐标     柱中心 x 从 0.5 起按 (1+GAP) 推进；xmax=最后中心；span=xmax+0.5
-         ⚠ 总柱与增量柱必须同一坐标系推进，xlim=(0, span)——总柱越界是头号 bug
-配色     存量锚灰 #5D6972 / 正增量蓝（#00A3E0 或 #0B6E99）/ 负增量红 #B8452F / 总量深藏青 #1B2A45
-数值标签 柱顶外侧上方（b0+h0+2%），fontsize=12 bold——不放柱内（窄柱读不下）
-连接虚线 增量柱顶→下一柱起点的累计水位点线（LGRAY lw=0.9 ls=':'，zorder=2）
-参考带   axhspan 低饱和底（#E8EDF4 alpha 0.7）+ 右侧标注文字；参考线 axhline 虚线
-轴样式   去全部刻度与 spines；y 向网格 #E3E9F5 lw=0.6
-柱下标签 fig.text 手排，映射公式 fx = L + (cx+0.30)/span*(R-L)——必须与数据层共用 span
-```
-
-**三条实战教训（都踩过）**：
-1. **总柱越界**：总柱 x 若额外推进（如 `x += 0.30` 后再算 xlim），总柱会画到画布外，只剩数字没有柱体。规则：总柱就是序列最后一项，与其他柱共用同一推进逻辑与同一 span。
-2. **fig 层与数据层坐标映射错位**：fig.text 手排标签时，除数必须与 `set_xlim` 的 span 一致，否则标签整体右移/左移。
-3. **增量拆分必须标来源**：三段拆分（3.65/5.50/6.50 这类）若是自建分配模型，必须在页脚/图旁声明"自建分配模型，无外部来源"——瀑布图把假设摆上台面，免责不能省。
-
-**禁**：增量 >5 段（读不动，改表格）；负增量用绿（语义混乱）；总量柱用浅色（总量是主角，必须最深）。
+**Rules**:
+1. **Draw relationships, not data** — no axes, no ticks, no precise numbers; the moment a number appears it becomes a data chart and must follow §1–§4.
+2. **Numbered steps**: processes use circled numbers ①②③ (DSL: 24×24 Box + borderRadius 12 + white text), one sentence per step.
+3. **Scope footnote is mandatory**: "Mechanism schematic" or "Schematic, not measured", placed outside the canvas.
+4. ≤8 elements → DSL direct drawing; >8 elements or curved arrows → export PNG via matplotlib/PIL.
+5. Color semantics: protagonist / main pathway in the project primary color (NAVY / brand blue), inhibition / negative feedback in gray, **no red/green**.
 
 ---
 
-## 9. 无框时间线 / 泳道进展图（多路径方案探索）
+## 8. Waterfall (Stock → Incremental Breakdown → Peak)
 
-**何时用**：讲"同一问题下市场探索的不同解决路径"的时间进展与热度消长——如耐药解决方案的双毒素 vs 单个新毒素。两条以上路径、每条 3–6 个关键事件。
+**When to use**: the narrative is "one stock anchor + several incremental drivers = one peak", letting readers see which optimistic assumptions build the peak. Typical: market sizing (existing sales → substitution → expansion → pricing → peak).
 
-**核心铁律（用户原话级要求）**：
-> 文字一律**无框**，底色透明，直接浮在曲线上。任何白色/彩色底框都会遮住曲线与其他内容，是这类图的头号美观杀手。
+**Data shape**: ordered list `(label, value, type)`, type ∈ {anchor, up, down, total}; optional reference band `(lo, hi, annotation)`.
 
-**matplotlib 完整参数**（模板：`scripts/timeline_frameless.py`）：
+**Full matplotlib parameters** (template: `scripts/waterfall_chart.py`):
 
 ```
-画布     W×H = 1600×660 px（dpi=100），PPT 内嵌 785×452 级；底色 #FBFCFE
-泳道     上泳道基线 y≈0.68、下泳道 y≈0.30（fig 分数）；中间点线分隔（ls=':'，不用实线框）
-热度曲线 合成高斯 bump 叠加（bump(x,cx,w,h)=h·exp(−(x−cx)²/2w²)），表达"探索热度"而非真实数据
-         fill_between 到图底，alpha 仅 0.04–0.05（极低，不抢文字）；曲线 lw=2.2
-事件标记 普通圆点 s=90；高峰实心大点 s=150；低谷红叉 marker='x' ms=11；我方金环双层（外 #EC8C1C 内 NAVY）
-事件标签 标题 fontsize=11 bold + 副标题 8.5 灰 #6B7A8C，全部无框
-         方位：同泳道相邻事件 up/down 交替；下泳道默认向下展开（避免压上泳道）
-         偏移量：标题 ey±0.045、副标题 ey±0.085（va 对应 bottom/top）
-泳道标签 fig 层无框浮在泳道左端上方（12 bold，泳道主色）
-时间刻度 底部一行无框文字（9.5 灰），配一条 #E3E9F5 细线
+fig       figsize=(11.6, 5.4) full page / (6.2, 4.8) half page, dpi=100, bg #FBFCFE
+Layout    GAP=0.30 bar spacing, BAR_W=0.62 bar width; axes fig.add_axes([0.06, 0.14, 0.91, 0.76])
+Coords    bar centers x advance from 0.5 by (1+GAP); xmax = last center; span = xmax+0.5
+          ⚠ total bar and increment bars MUST advance in the same coordinate system,
+          xlim=(0, span) — total bar overflowing the canvas is the #1 bug
+Colors    anchor gray #5D6972 / positive increment blue (#00A3E0 or #0B6E99) /
+          negative increment red #B8452F / total deep navy #1B2A45
+Value labels above-outside the bar top (b0+h0+2%), fontsize=12 bold — never inside the bar
+          (narrow bars cannot hold text)
+Connector dotted line from increment bar top to the next bar's starting cumulative level
+          (LGRAY lw=0.9 ls=':', zorder=2)
+Reference band axhspan low-saturation fill (#E8EDF4 alpha 0.7) + right-side annotation;
+          reference line axhline dashed
+Axis style drop all ticks and spines; y grid #E3E9f5 lw=0.6
+Below-bar labels hand-laid fig.text, mapping fx = L + (cx+0.30)/span*(R-L) —
+          MUST share span with the data layer
 ```
 
-**欧美咨询 deck 的四种呈现变体**（同一内容可出四稿供选，2026-12 实战验证）：
-1. **McKinsey 泳道热度图**：双泳道合成曲线 + 无框事件点，信息密度高；
-2. **BCG 对比矩阵**：三行（路径×解决思路×关键事件×当前状态）色条矩阵，适合路径 ≤3 且要讲清"各自卡在哪"；
-3. **FT/Economist 双基线时间线**：两条基线上下对照，事件上下交替标签，叙事感最强；
-4. **Bain 极简斜率图**：两条曲线交叉（一降一升），只留首尾结论标签，最克制。
+**Three field lessons (all learned the hard way)**:
+1. **Total bar overflow**: if the total bar's x advances extra (e.g. `x += 0.30` then computing xlim), the total bar lands outside the canvas — only the number remains. Rule: the total bar is simply the last item of the sequence; it shares the same advance logic and the same span.
+2. **fig-layer vs data-layer coordinate mismatch**: when hand-laying labels with fig.text, the divisor must match the span of `set_xlim`, or all labels shift left/right.
+3. **Incremental splits must cite a source**: if a three-way split (like 3.65/5.50/6.50) comes from a self-built allocation model, the page footer / chart side must state "self-built allocation model, no external source" — a waterfall puts assumptions on display; the disclaimer is not optional.
 
-**画完必检**：① 没有任何文字带底框；② 相邻事件标签不重叠（重叠就换 up/down 方位或缩短副标题）；③ 曲线不被任何元素截断；④ 泳道路径数 ≤3（多了改矩阵）。
-
-**禁**：白色 Rectangle/FancyBboxPatch 事件框；实线大边框；事件 >6 个/泳道（改附录表格）。
+**Forbidden**: more than 5 increments (unreadable — use a table); green for negative increments (semantic confusion); light-colored total bar (the total is the protagonist and must be the darkest).
 
 ---
 
-# 第二编 · 编辑式高阶图型（§10–§14）
+## 9. Frameless Timeline / Swimlane Progress Chart (Multi-Path Exploration)
 
-> 来源：2026-12-19 外部提供的 5 张咨询级图型截图（PaWork AI PPT 实测图集）。
-> 这 5 张图的价值不在图型本身，而在它们反复出现的**同一套视觉契约**——见 §9.5。
-> 本编 5 个图型共用 `scripts/_editorial_theme.py` 的主题层，不要各写一份色值。
+**When to use**: the time progress and heat of different solution paths to the same problem — e.g. dual-toxin vs single novel toxin for resistance solutions. Two or more paths, each with 3–6 key events.
 
-## 9.5 编辑式视觉契约（横贯 §10–§14）
+**Core iron rule (user's own words, verbatim-level requirement)**:
+> Text must always be **frameless**, transparent background, floating directly on the curves. Any white/colored background box covers the curves and other content — the #1 aesthetic killer for this chart type.
 
-这是这批图型最值得固化的东西。**它与 `plotly-chart-builder` 的 `theme.py` 是两套体系，不要混用**：
-plotly 是交互式 HTML 路线（8 色分类板 + 图例），本契约是 PPT 静态出图路线。
+**Full matplotlib parameters** (template: `scripts/timeline_frameless.py`):
 
-| 维度 | 本契约（编辑式） |
+```
+Canvas    W×H = 1600×660 px (dpi=100), embedded in slides at ~785×452; bg #FBFCFE
+Swimlanes upper lane baseline y≈0.68, lower lane y≈0.30 (fig fractions);
+          dotted divider between (ls=':', no solid frame)
+Heat curve composite Gaussian bumps (bump(x,cx,w,h)=h·exp(−(x−cx)²/2w²)) expressing
+          "exploration heat", not real data
+          fill_between to chart bottom, alpha only 0.04–0.05 (very low, never fights text);
+          curve lw=2.2
+Event markers ordinary dot s=90; peak solid dot s=150; trough red cross marker='x' ms=11;
+          our own marker: gold-ring double layer (outer #EC8C1C, inner NAVY)
+Event labels title fontsize=11 bold + subtitle 8.5 gray #6B7A8C, all frameless
+          position: adjacent events in the same lane alternate up/down;
+          lower lane defaults to downward (avoid pressing the upper lane)
+          offsets: title ey±0.045, subtitle ey±0.085 (va bottom/top accordingly)
+Lane labels frameless fig-layer text above the left end of each lane (12 bold, lane primary color)
+Time scale bottom row of frameless text (9.5 gray) with one #E3E9F5 hairline
+```
+
+**Four presentation variants from Western consulting decks** (same content, four drafts to choose from; field-verified 2026-12):
+1. **McKinsey swimlane heat map**: dual-lane composite curves + frameless event dots, highest information density;
+2. **BCG comparison matrix**: three rows (path × solution idea × key events × current state) color-bar matrix; fits ≤3 paths when you must show "where each path is stuck";
+3. **FT / Economist dual-baseline timeline**: two baselines compared top/bottom, events alternate labels above/below — strongest narrative feel;
+4. **Bain minimal slope chart**: two crossing curves (one falling, one rising), only start/end conclusion labels — most restrained.
+
+**Post-draw checklist**: ① no text carries a background box; ② adjacent event labels do not overlap (switch up/down or shorten subtitle); ③ no element truncates a curve; ④ swimlane paths ≤3 (more → use a matrix).
+
+**Forbidden**: white Rectangle/FancyBboxPatch event boxes; large solid borders; more than 6 events per lane (move to an appendix table).
+---
+
+# Part II · Editorial Advanced Chart Types (§10–§14)
+
+> Source: 5 consulting-grade chart screenshots supplied externally on 2026-12-19 (real-world chart set from PaWork AI PPT).
+> The value of these 5 charts lies not in the chart types themselves but in the **single visual contract** they share — see §9.5.
+> The 5 chart types in this Part share the theme layer `scripts/_editorial_theme.py`; do not hardcode color values per script.
+
+## 9.5 Editorial Visual Contract (runs through §10–§14)
+
+This is the most valuable thing to codify from that chart set. **It is a separate system from `plotly-chart-builder`'s `theme.py` — do not mix them**: plotly is the interactive-HTML route (8-color categorical palette + legend); this contract is the static-PPT export route.
+
+| Dimension | This contract (editorial) |
 |---|---|
-| 底色 | 纯白纸面 `#FFFFFF`，**无网格背景、无渐变、无阴影** |
-| 墨色 | 炭黑 `#1A1A1A`（标题/正文）、`#4A4A4A`（次级）、`#8A8A8A`（注脚） |
-| 焦点色 | **全页唯一深蓝 `#1F3A93`**。其余一律灰阶弱化 |
-| 语义色 | 仅两种方向相反时用：悲观 `#8C2F26` 暗红 / 乐观 `#1F3A93` 深蓝。**不引入绿** |
-| 图例 | **去掉独立图例**。名称与数值直接标在图形旁 |
-| 装饰 | **禁**彩色圆角卡片、渐变阴影、装饰图标、3D 效果 |
-| 标题 | 结论句 + 数字。副标题写单位与口径，不重复标题 |
-| 页脚 | **必写**数据来源 + 统计口径（数据时点、是否预测、自建模型声明） |
-| 每页 | 只讲一种图 |
+| Background | Pure white paper `#FFFFFF`, **no grid background, no gradients, no shadows** |
+| Ink | Charcoal `#1A1A1A` (title/body), `#4A4A4A` (secondary), `#8A8A8A` (footnotes) |
+| Focus color | **The page's only dark blue `#1F3A93`**. Everything else de-emphasized to gray scale |
+| Semantic colors | Only two, when directions oppose: bearish `#8C2F26` dark red / bullish `#1F3A93` dark blue. **No green** |
+| Legend | **No separate legend**. Names and values are labeled directly next to the marks |
+| Decoration | **Forbidden**: colored rounded cards, gradient shadows, decorative icons, 3D effects |
+| Title | A conclusion sentence + number. Subtitle states unit and basis; never repeats the title |
+| Footer | **Mandatory**: data source + statistical basis (data date, forecast or not, self-built-model disclosure) |
+| Per page | Exactly one chart type |
 
-**页脚三选一必做**：预测数据标"分析师预测，非事实"；自建拆分标"自建分配模型，无外部来源"；虚构示例标"数值均模拟，不对应任何真实公司"。
+**Footer — one of three mandatory disclaimers**: forecast data → "analyst estimate, not fact"; self-built splits → "self-built allocation model, no external source"; fictional examples → "all values simulated; not corresponding to any real company".
 
-**版式三铁律（实战踩坑）**：
-1. **标签不许压图形**。同一层多节点的标签行距不足必然互压——桑基图踩过，子弹图/哑铃图踩过。
-2. **左右留白按实测文本宽度算**，不能按"字符数 × 系数"估。中英混排（`$117B（现金）`、`Alphabet`）会算小导致裁切。用 `_editorial_theme.label_column_width()`。
-3. **标题/副标题/页脚不能与图形区重叠**。绘图区上边距要留够（标题块 + 端点标题 + 区间名三层）。
-
----
-
-## 10. 子弹图（Bullet Chart）
-
-**何时用**：一屏核验多个 KPI 达成度。**替代低效仪表盘**——仪表盘一次只能读一个 KPI 且精确度低。
-
-**数据形状**：每行 `(名称, 副说明, 实际值, 目标值, 达成率文本, 风险文本, 风险色)`；三段区间 `(起点, 终点, 色)` 全行共用。
-
-**完整参数**（模板：`scripts/bullet_chart.py`）：
-
-```
-fig      figsize=(11.6, 5.2), dpi=200, facecolor='#FFFFFF'
-绘图区    L=0.185（左给名称+副说明）R=0.79（右给达成率读数）T=0.80 B=0.13
-行距      ROW_GAP=0.92，ys=[(n-1-i)*ROW_GAP]
-区间底    三段浅灰 #F2F2F2 / #E4E4E4 / #D6D6D6，整块一次画成 Rectangle（不是逐行画）
-          区间名标在绘图区上方一行，替代图例
-实际值条  深蓝 #1F3A93 粗条 Rectangle，高度 BAR_H=0.42
-目标线    黑色短竖线 '#111111' lw=2.0，zorder 高于条，画在条上
-右侧读数  达成率（13 bold）+ 风险状态（9.5），直标，不用图例
-底部刻度  一条细线 + 0/50/125% 数字；100% 那个位让给"目标 100%"说明，避免叠字
-```
-
-**要点**：
-- 三段区间是**共用一把尺**，所有行同一套区间。逐行换区间会让读者无法横向比较。
-- 达成率 = 实际 ÷ 目标 × 100%，条长也按这个比例画，横轴单位是"占预算目标百分比"。
-- 风险状态文字（达成/预警）直接标在读数下方，不另设图例。
-
-**禁**：区间逐行不同；目标线用深蓝（与实际值条混淆）；仪表盘（改子弹图）；>8 行（改表格）。
+**Three layout iron rules (field-learned)**:
+1. **Labels must not sit on top of marks**. Multi-node rows with insufficient line pitch will inevitably collide — learned on Sankey, learned on bullet and dumbbell charts.
+2. **Left/right margins are computed from measured text width**, never estimated as "character count × factor". Mixed CJK/English (`$117B (cash)`, `Alphabet`) underestimates and gets clipped. Use `_editorial_theme.label_column_width()`.
+3. **Title / subtitle / footer must not overlap the plot area**. Leave enough top margin (title block + endpoint headers + band names — three layers).
 
 ---
 
-## 11. 哑铃差距图（Dumbbell Chart）
+## 10. Bullet Chart
 
-**何时用**：同一批对象两期数值对比。**优雅替代笨重的双柱图**——双柱要读者自己比柱高，哑铃图把"差"直接画成一条线。
+**When to use**: verify multiple KPIs on one screen. **Replaces inefficient gauges** — a gauge reads one KPI at a time with low precision.
 
-**数据形状**：每行 `(名称, 副说明, 旧期值, 新期值, 增量文本)`，按新版降序排列。
+**Data shape**: each row `(name, sub note, actual, target, attainment text, risk text, risk color)`; three bands `(start, end, color)` shared across all rows.
 
-**完整参数**（模板：`scripts/dumbbell_chart.py`）：
+**Full parameters** (template: `scripts/bullet_chart.py`):
 
 ```
-fig      figsize=(11.6, 5.4), dpi=200
-绘图区    L=label_column_width() 实测  R=1-右余量  T=0.845 B=0.145
-连线      浅灰 #D2D2D2 lw=2.0，zorder=2；焦点行深蓝 lw=2.6，zorder=3
-旧期点    浅灰 #BFBFBF s=110
-新期点    深蓝 #1F3A93 s=110
-两端直标  旧期 9.5 灰 / 新期 13 bold 深蓝，都标在点正下方 0.24 处
-增量标注  连线正上方 +0.20，居中，9.5 bold 墨色，如 "+$137B / +165%（2.7×）"
-图例      顶部一行手排：灰色点+线段 + 文字，蓝色点+线段 + 文字（不是色块图例）
-底部刻度  $0B/$50B/$100B/$150B/$200B
+fig       figsize=(11.6, 5.2), dpi=200, facecolor='#FFFFFF'
+Plot area L=0.185 (left for name + sub note) R=0.79 (right for attainment readout)
+          T=0.80 B=0.13
+Row pitch ROW_GAP=0.92, ys=[(n-1-i)*ROW_GAP]
+Bands     three light-gray segments #F2F2F2 / #E4E4E4 / #D6D6D6, drawn once as a Rectangle
+          (not per row); band names labeled on one row above the plot area instead of a legend
+Actual bar deep blue #1F3A93 thick Rectangle, height BAR_H=0.42
+Target line black short vertical line '#111111' lw=2.0, zorder above the bar, drawn on the bar
+Right readout attainment (13 bold) + risk status (9.5), labeled directly, no legend
+Bottom scale one hairline + 0/50/125% numbers; the 100% slot is given to the
+          "target 100%" note to avoid overlapping text
 ```
 
-**要点**：
-- **行序按新版降序**，视线从上往下读。
-- 增量标注放**连线正上方**（不是右侧），读者一眼看到"变化了多少"。
-- 左右标签用 `transform=ax.get_yaxis_transform()` 锚在绘图区边界外，与绘图区宽度严格绑定。
+**Key points**:
+- The three bands are **one shared ruler** for every row. Per-row bands destroy horizontal comparison.
+- Attainment = actual ÷ target × 100%; bar length follows the same ratio; the x-axis unit is "percent of budget target".
+- Risk status text (on track / warning) is labeled directly under the readout, no separate legend.
 
-**禁**：按字母排序（旧值排序也行，但不能两期混排）；连线用彩虹色；两端数值塞进图例。
+**Forbidden**: per-row different bands; target line in deep blue (confuses with the actual bar); gauges (use bullet); >8 rows (use a table).
 
 ---
 
-## 12. 斜率变化图（Slope Chart）
+## 11. Dumbbell Gap Chart
 
-**何时用**：两期排名洗牌或份额迁移。**省去复杂网格，一眼看出谁在逆势跃升、谁在掉队**。
+**When to use**: two-period value comparison of the same set of objects. **An elegant replacement for clunky paired bars** — paired bars make readers compare bar heights; a dumbbell draws the "gap" as one line.
 
-**数据形状**：每项 `(名称, 旧期值, 新期值, 是否焦点)`。
+**Data shape**: each row `(name, sub note, old value, new value, delta text)`, sorted by new value descending.
 
-**完整参数**（模板：`scripts/slope_chart.py`）：
+**Full parameters** (template: `scripts/dumbbell_chart.py`):
 
 ```
-fig      figsize=(11.6, 5.6), dpi=200
-绘图区    L=0.115 R=0.955 T=0.80 B=0.135；xlim=(-0.62, 2.10)
-纵向位置  ★ 关键：纵向表示「排名」而非绝对值
-          两列各自按自身排序映射到槽位 SLOT=1/n
+fig       figsize=(11.6, 5.4), dpi=200
+Plot area L=label_column_width() measured  R=1−right margin  T=0.845 B=0.145
+Connector light gray #D2D2D2 lw=2.0, zorder=2; focus row dark blue lw=2.6, zorder=3
+Old dot   light gray #BFBFBF s=110
+New dot   deep blue #1F3A93 s=110
+End labels old 9.5 gray / new 13 bold dark blue, both 0.24 directly below the dot
+Delta note centered +0.20 above the connector, 9.5 bold ink, e.g. "+$137B / +165% (2.7×)"
+Legend    one hand-laid row on top: gray dot+line segment + text, blue dot+line segment + text
+          (not a color-chip legend)
+Bottom scale $0B/$50B/$100B/$150B/$200B
+```
+
+**Key points**:
+- **Rows sorted by new value descending**; the eye reads top to bottom.
+- Delta note goes **directly above the connector** (not to the right), so the reader sees "how much it changed" at a glance.
+- Left/right labels anchor outside the plot area with `transform=ax.get_yaxis_transform()`, strictly tied to the plot area width.
+
+**Forbidden**: alphabetical sorting (old-value sorting is acceptable, but never mix the two periods); rainbow-colored connectors; end values stuffed into the legend.
+---
+
+## 12. Slope Chart
+
+**When to use**: two-period rank reshuffling or share migration. **Skips complex grids — see at a glance who leaps against the trend and who falls behind**.
+
+**Data shape**: each item `(name, old value, new value, is focus)`.
+
+**Full parameters** (template: `scripts/slope_chart.py`):
+
+```
+fig       figsize=(11.6, 5.6), dpi=200
+Plot area L=0.115 R=0.955 T=0.80 B=0.135; xlim=(-0.62, 2.10)
+Vertical position ★ key: vertical axis encodes RANK, not absolute value
+          each column maps its own sort order to slots SLOT=1/n
           TOP_PAD=0.86, BOT_PAD=0.06, ypos = TOP_PAD - rank*SLOT
-          ⚠ 两期量级不同（左列最高 9318、右列 4838），
-            若按同一数值轴映射，所有标签会挤在底部重叠
-两端竖轴  浅灰 #E8E8E8 lw=1.0
-端点标题  顶部，12 bold 墨色
-连线      焦点 深蓝 lw=2.6；其余 浅灰 #D2D2D2 lw=1.4
-左列标签  #排名(9.5灰) + 名称(12, 焦点加粗深蓝) + 数值(9.5灰)，全在竖轴左侧 ha='right'
-右列标签  #排名 + 名称 + 数值 + 变化率(+63%)，全在竖轴右侧 ha='left'
+          ⚠ when the two periods differ in magnitude (left max 9318 vs right 4838),
+            mapping both onto one value axis squeezes all labels into overlapping
+            pileup at the bottom
+End axes  light gray #E8E8E8 lw=1.0
+Endpoint headers on top, 12 bold ink
+Connectors focus: deep blue lw=2.6; others: light gray #D2D2D2 lw=1.4
+Left labels #rank (9.5 gray) + name (12, focus bold deep blue) + value (9.5 gray),
+          all ha='right' left of the vertical axis
+Right labels #rank + name + value + change rate (+63%), all ha='left' right of the axis
 ```
 
-**要点**：
-- **焦点线只给一条（或两条）**——只高亮"要讲的那件事"，其余全部灰化。这正是全页唯一焦点色的用法。
-- 变化率由脚本按 `(新−旧)/旧` **实时计算**，不硬编码百分比——硬编码必然与图形口径打架。
-- 下跌用暗红，焦点用深蓝，其余用灰。
+**Key points**:
+- **Only one (or two) focus lines** — highlight only "the thing you are talking about"; gray out everything else. This is exactly the "page's only focus color" rule.
+- Change rates are **computed live** by the script as `(new−old)/old` — never hardcode percentages; hardcoded values inevitably clash with the chart's basis.
+- Declines in dark red, focus in deep blue, everything else gray.
 
-**禁**：所有线都上色（失去焦点）；纵向用绝对值（标签重叠）；>3 个时间点（改折线图或 bump）。
+**Forbidden**: coloring every line (loses focus); absolute values on the vertical axis (labels collide); >3 time points (use a line chart or bump chart).
 
 ---
 
-## 13. 龙卷风敏感性图（Tornado Chart）
+## 13. Tornado Sensitivity Chart
 
-**何时用**：财务建模与投委会压测——按影响幅度从大到小排序，**直接锁定最脆弱的假设变量**。
+**When to use**: financial modeling and IC stress testing — sorted by swing magnitude from largest to smallest, **directly pinning down the most fragile assumption**.
 
-**数据形状**：每行 `(变量名, 幅度说明, 下界值, 上界值)`，所有行共用同一个基准估值 `BASE`。
+**Data shape**: each row `(variable name, swing note, low value, high value)`; all rows share the same baseline valuation `BASE`.
 
-**完整参数**（模板：`scripts/tornado_chart.py`）：
-
-```
-fig      figsize=(11.6, 5.4), dpi=200
-绘图区    L=label_column_width() 实测  R=1-右余量  T=0.845 B=0.135
-坐标      横轴 = 每股价值（VMIN=360, VMAX=520），纵轴无刻度
-基准线    中轴黑线 '#111111' lw=1.8 zorder=4，顶部标"基准每股价值 $437"
-条形      左段 barh(lo-BASE, left=BASE) 暗红 #8C2F26
-          右段 barh(hi-BASE, left=BASE) 深蓝 #1F3A93
-          BAR_H=0.46，两段同起点（中轴）向两侧伸展
-条端      极值 9.5 bold（暗红/深蓝）+ 相对基准百分比 9.5 灰
-左侧      变量名 12 bold + 幅度说明 9.5 灰
-底部刻度  含 BASE 本身作为一个刻度（否则读者对不上中轴），BASE 用墨色加粗
-方向提示  左下"← 悲观假设"暗红，右下"乐观假设 →"深蓝
-```
-
-**要点**：
-- **排序必须按影响幅度（条长）从大到小**，不按变量名或字母序。**不排序的龙卷风图不是龙卷风**。
-- 左右两段必须**同起点（中轴）**，用 `left=BASE`。
-- 底部刻度要包含基准值本身。基准值只标在顶部而刻度里没有，读者对不上中轴在哪。
-- **标题按「摆幅倍数」写**，不按单边百分比写。单边百分比会误导——PoS 单边 +27% 与份额单边 +30% 接近，但摆幅 <数值A> vs <数值B> 差 44%。
-
-**★ 敏感性分析的完整变量集（生物医药估值场景）**：
-
-| 变量 | 常见摆幅 | 备注 |
-|---|---|---|
-| 峰值份额 / 市场渗透 | ±2–5pp | 通常第一驱动 |
-| 上市时间 | 延 1–2 年 | 每延 1 年的估值损失量 |
-| 临床成功率 PoS | 9–18% | 分适应症看（孤儿药 vs 非孤儿药） |
-| 专利保护期 / PTE | 悬崖 ±2–4 年 | 早期生物医药常被漏掉，但摆幅可能排进前三 |
-| WACC / 折现率 | ±2pp | 久期越长越敏感；**属内部假设，不是可尽调项** |
-| 净价 | ±20–50% | 中国占比 <10% 时是噪音不是驱动 |
-| 研发成本 | ±50% | 占比低时是次要项 |
-| CAPEX / 自建产能 | 5–8% 峰值收入 | 早期 biotech 通常可辩护为近 0 |
-
-**★ 端点取值的硬规则**（某项目 实例）：
-- 端点必须取**该模型自己声明的区间**，不是别处 worksheet 的档位。
-  某项目 AD 模型 `Assumptions!E25` 写「NRDD 小盘 8–12.6% 取中」、`B25=10%`；
-  我曾误用另一 worksheet 的 17.7%，超上限 5.1pp，且该档适应症A/适应症B rNPV 双双转负。
-- **越界判据**：端点处若至少有一个适应症 rNPV 转负或出现非单调 → 该档不是敏感性端点，是崩坏档。
-- 敏感性端点用**模型自述区间两端**，中间档位可作补充。
-
-**★ 外生风险 vs 内部假设**（图上必须标注）：
-
-| 类别 | 变量 | 沟通含义 |
-|---|---|---|
-| 外生风险 | 上市时间、市场份额、获批概率、专利期限、渗透率 | 有外部对手方，可尽调、可谈判 |
-| 内部假设 | WACC、折现率、终值倍数、利润率结构 | 估值方自选，**不构成可尽调项** |
-
-若摆幅最大者属内部假设，标题要点明（例：「折现率假设是估值方自选的内部变量，摆幅 $140M 居首；真正外生的风险是上市时间与份额」）。
-
-**★ 摆幅大 ≠ 假设不公平**：先反推有效久期 `D ≈ -(ΔPV/PV) × (1+W) / ΔW`。
-现金流重心若在 15 年后，D≈15 年时 ±2.6pp 产生 ±35%~+40% 是数学必然。
-把这个久期数字写进页脚，读者就不会质疑公允性。
-
-**★ 数据源优先级（2026-12-19 某项目 实做后确立）**：
+**Full parameters** (template: `scripts/tornado_chart.py`):
 
 ```
-原始 Excel 模型（Assumptions/Sensitivity/DCF 表）  ← 最高优先级
-   ↓ 拿不到时
-PPT/报告中的表格（二手转述）  ← 可能与原模型口径不同，须标明
-   ↓ 都没有时
-自己从第一性原理外推  ← 须逐条标前提
+fig       figsize=(11.6, 5.4), dpi=200
+Plot area L=label_column_width() measured  R=1−right margin  T=0.845 B=0.135
+Coords    x-axis = value per share (VMIN=360, VMAX=520), y-axis without ticks
+Baseline  center black line '#111111' lw=1.8 zorder=4, "Baseline value per share $437" on top
+Bars      left segment barh(lo-BASE, left=BASE) dark red #8C2F26
+          right segment barh(hi-BASE, left=BASE) deep blue #1F3A93
+          BAR_H=0.46, both segments share the same origin (center axis) extending outward
+Bar ends  extreme value 9.5 bold (dark red / deep blue) + percent vs baseline 9.5 gray
+Left side variable name 12 bold + swing note 9.5 gray
+Bottom scale includes BASE itself as a tick (otherwise readers cannot locate the center
+          axis); BASE tick in bold ink
+Direction cues bottom-left "← Bearish assumption" dark red, bottom-right "Bullish assumption →" deep blue
 ```
 
-**★ 多适应症平台级合成（管线估值必做）**：
+**Key points**:
+- **Sort strictly by swing magnitude (bar length), largest first** — not by variable name or alphabet. **An unsorted tornado is not a tornado.**
+- Left and right segments must share **the same origin (center axis)** via `left=BASE`.
+- The bottom scale must include the baseline value itself. If it only appears on top and not in the scale, readers cannot locate the center axis.
+- **Write the title in terms of "swing multiple"**, not one-sided percentages. One-sided percentages mislead — PoS one-sided +27% and share one-sided +30% look close, yet the swings <value A> vs <value B> differ by 44%.
 
-管线级 rNPV 的敏感性必须**先合成到平台层再画**，不能拿某一个适应症代表全平台：
+**★ Complete variable set for sensitivity analysis (biopharma valuation scenario)**:
 
-| 步骤 | 做法 | 某项目 验证 |
+| Variable | Typical swing | Note |
 |---|---|---|
-| ① 找平台汇总表 | 通常在某个模型里，`C10 = SUM(C6:C9)` | 「平台汇总」表 |
-| ② 基准核对 | 各适应症之和须与汇总表吻合 | $186.15M vs $186.09M（差 $0.06M 取整） |
-| ③ 端点求和 | 变量端点 = 各适应症在该变量下值之和 | 上市时间 $129M→$252M |
-| ④ 变量同步变动 | 每个适应症各自变到最坏/最好，**不是只改最大的那个** | 四适应症同步延后/提前 |
-| ⑤ 口径分离 | 孤儿药两层加权 vs 单口径 12%，PoS 敏感性时孤儿药须单算两条线再加权 | T1D 12%/18% 两线 |
-| ⑥ 基准参数各异 | WACC、PoS、上市年、专利悬崖年逐个适应症不同 | 上市年 2032/2034/2036/2036 |
+| Peak share / market penetration | ±2–5pp | Usually the #1 driver |
+| Launch timing | delay 1–2 years | Valuation loss per year of delay |
+| Clinical PoS | 9–18% | Read by indication (orphan vs non-orphan) |
+| Patent protection / PTE | cliff ±2–4 years | Often missed in early biotech, yet swing can rank top three |
+| WACC / discount rate | ±2pp | Longer duration → more sensitive; **an internal assumption, not a diligence item** |
+| Net price | ±20–50% | When China share <10%, it is noise, not a driver |
+| R&D cost | ±50% | Secondary when its share is low |
+| CAPEX / in-house capacity | 5–8% of peak revenue | Early biotech can usually defend near zero |
 
-**★ 合成后结论会变**（某项目 实例）：
-- 只看 AD 单项 → 排序是「份额 $110M > PoS $67M > PTE $52M > WACC $47M > 渗透 $43M」
-- 合成平台层 → 排序变成「**上市时间 $123M** > 份额 $110M > PoS $101M > WACC $70M > PTE $56M > 渗透 $43M」
-- 原因：上市时间与 WACC 影响全部四个适应症，份额/渗透只影响 AD
+**★ Hard rule for endpoint values (real-project lesson)**:
+- Endpoints must come from **the interval the model itself declares**, not the tiers of another worksheet.
+  In one project's AD model, `Assumptions!E25` said "NRDD small-cap 8–12.6%, take the middle", `B25=10%`;
+  I once wrongly used 17.7% from another worksheet — 5.1pp above the upper bound — and both indication A/B rNPV turned negative at that tier.
+- **Out-of-range criterion**: if at an endpoint at least one indication's rNPV turns negative or becomes non-monotonic → that tier is not a sensitivity endpoint, it is a breakage tier.
+- Sensitivity endpoints use **the two ends of the model's own stated interval**; middle tiers can be supplements.
 
-**二手转述与原模型冲突时的处理**（某项目 实例）：
-- PPT 三场景表：份额 2%/5%/7% → 平台 $171M/$307M/$398M
-- 原模型 Sensitivity ②：份额 3%/5%/7% → AD $79M/$134M/$189M
-- 原模型 Assumptions：WACC 10%，AD PoS 12% 单口径
-- **冲突点**：同为 5% 份额，二者隐含的 AD 值差 $121M（$255M vs $134M）；PPT 明文「每 +1pp ≈ $65M」与原模型 $27.5M/pp 也不符
-- **处理**：以原模型为基准重画（三场景表在脚注标明差异），**不静默取其一，也不两套并列**
+**★ Exogenous risk vs internal assumption (must be annotated on the chart)**:
 
-**★ 读 xlsx 的三个坑**：
-1. **已折现列 vs 未折现列**：DCF 表里 FCFF / 风险调整FCFF / 现值 是三列，拿错会重复折现（实例：$741M vs 正确 $134M）。加总前先看汇总公式（如 `=SUM(P5:P38)`）。
-2. **公式缓存值**：xlsx 里 `<v>` 是上次用 Excel 算好的结果。改参数重算需 Excel/LibreOffice；否则只能「复制年度序列 + 按新参数重算」。
-3. **口径层级**：同一模型里 AD 层 / 平台层 / 股权层是三套数，斜率（如 $/pp）不可跨层混用。
-
-**★ 口径分级标记（每个变量都要标，让读者知道这条能信几分）**：
-
-| 标记 | 含义 | 处理 |
+| Category | Variables | Communication meaning |
 |---|---|---|
-| `[原]` | 报告原文直接给出两端值 | 直接画 |
-| `[实]` | 实测矩阵推导（同一模型内插值/缩放） | 可画，脚注列来源 |
-| `[外]` | 线性外推 | 可画，脚注必须列前提 |
-| `[灰]` | 报告未给估值对应 | **不画条**，用灰块标「估值对应未做」 |
+| Exogenous risk | launch timing, market share, approval probability, patent term, penetration | has an external counterparty; diligenceable, negotiable |
+| Internal assumption | WACC, discount rate, terminal multiple, margin structure | chosen by the valuer; **not a diligence item** |
 
-**★ 换折现率档位 = 换基准（易漏）**：
-WACC 从 10% 换到 13.6%（或任何档位变动），**基准值本身要随折现因子重锚**——总柱与增量柱共用中轴，中轴不动而一端换了折现率，图内部就不自洽。
+If the largest swing belongs to an internal assumption, say so in the title (e.g. "The discount-rate assumption is an internal variable chosen by the valuer; its $140M swing ranks first; the genuinely exogenous risks are launch timing and share").
 
-操作顺序：
-1. 先问：原基准值是**材料给的**，还是上一轮**我自己假设的**？
-   - 材料给的 → 换档后要重算，且若材料同时给了多套口径，须先判断哪套是当前模型基准
-   - 自己假设的 → 换档后必须在图上写明假设，并把备选口径的结果一并标出
-2. 各适应症按**自身上市年**算折现因子（久期不同，敏感度不同），不能用一个系数统一缩放
-3. 换档后所有以绝对值为锚的变量（份额、PoS、上市延后）都要同步换算，中轴随之上移或下移
+**★ Large swing ≠ unfair assumption**: first back out the effective duration `D ≈ −(ΔPV/PV) × (1+W) / ΔW`.
+If the cash-flow center of gravity sits 15 years out, D≈15 years makes ±2.6pp produce ±35%~+40% — a mathematical necessity.
+Put that duration number in the footer and readers will not question fairness.
 
-**★ 交叉验证锚点时注意版本**：不同版本的模型（如 worksheet v3b vs 2026-08-07 版）即使参数名相同，估值也可能反向（折现率升高而估值更高，说明峰值/患者流假设已变）。**不能用两版数值的比值反推参数**。
+**★ Data-source priority (established after the 2026-12-19 real-project work)**:
 
-**★ 补变量时的三条硬规则**（2026-12-19 补充 PoS/WACC 时实做验证）：
-1. **先查该变量的基准值在材料里到底有没有**。只有"某处提到"而无实数 → 按"未给"处理，不要借用其他项目或其他适应症的值。
-2. **跨适应症迁移弹性系数前必须验前提**。同为 PoS 12%，上市年不同（AD 2034 vs T1D 2032）→ WACC 敏感度必然不同，不能照搬。
-3. **不同适应症的 PoS 口径不同**（孤儿药加权 16.8% vs 无孤儿药 12%），不能按同一比例缩放。用实测矩阵的**弹性比例**乘到各自报告基准上，而不是直接用矩阵绝对值。
+```
+Original Excel model (Assumptions/Sensitivity/DCF sheets)   ← highest priority
+   ↓ when unavailable
+Tables in PPT/reports (secondhand restatement)              ← may use a different basis; label it
+   ↓ when neither exists
+Extrapolate from first principles yourself                  ← state every premise line by line
+```
 
-**禁**：条形不排序；左右两段起点不同（视觉上不再是龙卷风）；>8 个变量（改表格）；用绿色代表下行；脚注逐个手写 y 坐标（相邻两行易叠住，用等距行列表）。
+**★ Multi-indication platform-level aggregation (mandatory for pipeline valuation)**:
+
+Pipeline-level rNPV sensitivity must be **aggregated to the platform layer before drawing**; never let one indication represent the whole platform:
+
+| Step | Practice | Verified on a real project |
+|---|---|---|
+| ① Find the platform roll-up sheet | usually in one of the models, `C10 = SUM(C6:C9)` | the "Platform Roll-up" sheet |
+| ② Baseline reconciliation | sum of indications must match the roll-up | $186.15M vs $186.09M ($0.06M rounding) |
+| ③ Endpoint summation | variable endpoint = sum of each indication's value at that variable | launch timing $129M→$252M |
+| ④ Variables move in sync | every indication moves to worst/best, **not just the biggest one** | four indications delayed/advanced together |
+| ⑤ Basis separation | orphan-drug two-layer weighting vs flat 12%; in PoS sensitivity orphan drugs need two separate lines then weighted | T1D 12%/18% two lines |
+| ⑥ Baseline params differ per indication | WACC, PoS, launch year, patent-cliff year all vary by indication | launch years 2032/2034/2036/2036 |
+
+**★ Conclusions change after aggregation (real-project example)**:
+- AD alone → ranking was "share $110M > PoS $67M > PTE $52M > WACC $47M > penetration $43M"
+- Aggregated to platform → ranking becomes "**launch timing $123M** > share $110M > PoS $101M > WACC $70M > PTE $56M > penetration $43M"
+- Reason: launch timing and WACC affect all four indications; share/penetration affect only AD
+
+**Handling secondhand restatements that conflict with the original model (real-project example)**:
+- PPT three-scenario table: share 2%/5%/7% → platform $171M/$307M/$398M
+- Original model Sensitivity ②: share 3%/5%/7% → AD $79M/$134M/$189M
+- Original model Assumptions: WACC 10%, AD PoS 12% flat
+- **Conflict**: at the same 5% share, the implied AD values differ by $121M ($255M vs $134M); the PPT's stated "+1pp ≈ $65M" also conflicts with the original model's $27.5M/pp
+- **Handling**: redraw from the original model as baseline (note the difference in a footnote on the three-scenario table); **never silently pick one, never present both side by side**
+
+**★ Three traps when reading xlsx**:
+1. **Discounted vs undiscounted columns**: in a DCF sheet, FCFF / risk-adjusted FCFF / present value are three columns; grabbing the wrong one double-discounts (real example: $741M vs correct $134M). Check the summation formula (e.g. `=SUM(P5:P38)`) before adding up.
+2. **Formula cached values**: in xlsx, `<v>` is the last result Excel computed. Recomputing after parameter changes needs Excel/LibreOffice; otherwise you can only "copy the annual series + recompute with new parameters".
+3. **Basis hierarchy**: within one model, the AD layer / platform layer / equity layer are three separate number sets; slopes (like $/pp) must not be mixed across layers.
+
+**★ Basis-grade tagging (tag every variable so readers know how much to trust it)**:
+
+| Tag | Meaning | Handling |
+|---|---|---|
+| `[Original]` | the report directly gives both endpoint values | draw directly |
+| `[Measured]` | derived from a measured matrix (interpolation/scaling within the same model) | drawable; footnote the source |
+| `[Extrapolated]` | linear extrapolation | drawable; footnote must state the premises |
+| `[Missing]` | the report gives no valuation mapping | **do not draw a bar**; use a gray block labeled "valuation mapping not done" |
+
+**★ Switching discount-rate tiers = switching baselines (easily missed)**:
+When WACC moves from 10% to 13.6% (or any tier change), **the baseline value itself must be re-anchored through the discount factor** — total bar and increment bars share the center axis; if the center stays put while one end switches discount rate, the chart becomes internally inconsistent.
+
+Operating order:
+1. First ask: was the original baseline **given by the materials**, or **assumed by me** in a previous round?
+   - Given by materials → recompute after the tier change; if the materials provide multiple bases, first determine which is the current model's baseline
+   - Assumed by me → after the tier change, state the assumption on the chart and mark the results of alternative bases as well
+2. Each indication computes its discount factor by **its own launch year** (different durations, different sensitivities) — never scale all with one coefficient
+3. After the tier change, every variable anchored on absolute values (share, PoS, launch delay) must be converted in sync; the center axis moves accordingly
+
+**★ Version awareness when cross-validating anchors**: different model versions (e.g. worksheet v3b vs the 2026-08-07 version) may produce opposite valuations even with identical parameter names (higher discount rate yet higher valuation means peak/patient-flow assumptions changed). **Never back out parameters from the ratio of two versions' values.**
+
+**★ Three hard rules when adding variables (verified while adding PoS/WACC on 2026-12-19)**:
+1. **First check whether the variable's baseline value actually exists in the materials.** If it is only "mentioned somewhere" without a real number → treat as "not given"; never borrow values from another project or indication.
+2. **Verify premises before transferring elasticity coefficients across indications.** Same PoS 12% but different launch years (AD 2034 vs T1D 2032) → WACC sensitivity necessarily differs; do not copy over.
+3. **PoS bases differ by indication** (orphan-weighted 16.8% vs 12% without orphan weighting); never scale them by one ratio. Multiply the **elasticity ratio** from the measured matrix onto each reported baseline instead of using the matrix's absolute values directly.
+
+**Forbidden**: unsorted bars; left/right segments with different origins (visually no longer a tornado); >8 variables (use a table); green for downside; footnotes with hand-written y coordinates (adjacent lines easily collide — use an evenly spaced row list).
 
 ---
 
-## 14. 贝塞尔桑基流图（Sankey Flow Diagram）
+## 14. Bezier Sankey Flow Diagram
 
-**何时用**：呈现利润表逐级拆解、资金流向或能量损耗——**一眼看懂每 100 块收入怎么流向成本、费用和净利润**。
+**When to use**: P&L step-by-step breakdown, capital flows, or energy loss — **see at a glance how every 100 units of revenue flow into costs, expenses, and net profit**.
 
-**数据形状**：
+**Data shape**:
 ```
-NODES = [(名称, 副说明, 层级)]     层级 0=源 1=中间 2=拆解 3=结果
-FLOWS = [(源名, 目标名, 数值, 是否焦点)]
+NODES = [(name, sub note, level)]     level 0=source 1=middle 2=breakdown 3=result
+FLOWS = [(source name, target name, value, is focus)]
 ```
 
-**完整参数**（模板：`scripts/sankey_flow.py`）：
+**Full parameters** (template: `scripts/sankey_flow.py`):
 
 ```
-fig      figsize=(12.0, 5.6), dpi=200
-绘图区    ax=[0.115, B, 0.875, T-B]（左侧留固定标签列）
-节点高度  = 该节点进出流量 × UNIT_H(0.0040)
-分层      按层级分组，层内按流量降序
-层高      = max(条高之和 + 间距, 标签行高 × 节点数)  ← 两者都要装下
-层位置    自上而下排，层间 LAYER_GAP=0.06
-横向位置  每层一列 lv_x = 0.02 + i*0.235，节点条宽 NODE_W=0.007
-流带      MplPath 贝塞尔： verts=[(x0,y0),(mid,y0),(mid,y1),(x1,y1),
+fig       figsize=(12.0, 5.6), dpi=200
+Plot area ax=[0.115, B, 0.875, T-B] (fixed label column on the left)
+Node height = node in/out flow × UNIT_H(0.0040)
+Grouping  by level; within a level sorted by flow descending
+Layer height = max(sum of bar heights + gaps, label row height × node count)  ← both must fit
+Layer positions top-down, LAYER_GAP=0.06 between layers
+Horizontal  one column per level lv_x = 0.02 + i*0.235, node bar width NODE_W=0.007
+Flow ribbons MplPath Bezier: verts=[(x0,y0),(mid,y0),(mid,y1),(x1,y1),
                                    (x1,y1+h),(mid,y1+h),(mid,y0+h),(x0,y0+h),(x0,y0)]
           codes=[MOVETO,CURVE4×3,LINETO,CURVE4×3,CLOSEPOLY]
-          焦点 深蓝 #1F3A93，其余 浅灰 #DCDCDC
-标签纵坐标  ★ 关键：label_y 按「固定行高 LABEL_ROW=0.088」排，与条中心解耦
-          条很薄（如 1.7B 的营业费用）时，条中心间距不足 → 标签必然互压
-引线      标签锚点到条中心的细折线 '#E0E0E0' lw=0.8
+          focus deep blue #1F3A93, others light gray #DCDCDC
+Label y   ★ key: label_y laid out by FIXED row height LABEL_ROW=0.088, decoupled from bar centers
+          when bars are thin (e.g. 1.7B operating expense), bar-center spacing is too small
+          → labels inevitably collide
+Leader lines thin elbow lines '#E0E0E0' lw=0.8 from label anchor to bar center
 ```
 
-**要点（实战踩坑）**：
-1. **纵向排布必须算法化，不能手填 y 坐标**。手排的结果是标签互压、连到错误的节点。
-2. **标签位置与条位置解耦**：条按流量堆叠，标签按固定行高排，两者用引线连接。原因：最小的条只有 1.7B，条中心间距远小于标签高度。
-3. **层高取「条高」与「标签行高」的较大者**。只算条高，标签会溢出到相邻层。
-4. 层 2（拆解层）节点最多，行高按层放大（`LABEL_ROW_BY_LV`）。
+**Key points (field-learned)**:
+1. **Vertical layout must be algorithmic — never hand-fill y coordinates.** Hand layout yields colliding labels connected to the wrong nodes.
+2. **Label positions decoupled from bar positions**: bars stack by flow; labels lay out at fixed row height; leader lines connect the two. Reason: the smallest bar is only 1.7B; bar-center spacing is far smaller than label height.
+3. **Layer height takes the larger of "bar height" and "label row height"**. Count bars only and labels overflow into adjacent layers.
+4. Level 2 (breakdown layer) has the most nodes; scale row height per level (`LABEL_ROW_BY_LV`).
 
-**禁**：手排纵向坐标；标签跟随条中心；流带宽度不等于金额比例；超过 30 个节点（连线交叉难读）。
+**Forbidden**: hand-laid vertical coordinates; labels following bar centers; ribbon widths not proportional to amounts; more than 30 nodes (crossing ribbons become unreadable).
+---
+
+## Appendix: Cross-Chart Common Checks
+
+1. Specify all CJK fonts explicitly (Microsoft YaHei / msyh*.ttc); never rely on system defaults.
+2. Minus signs: `axes.unicode_minus=False` (matplotlib); not an issue for PIL.
+2b. **Text containing `$` must disable mathtext**: `plt.rcParams['text.parse_math'] = False`. Otherwise `$137B` is parsed as a math formula and the CJK part turns into tofu blocks (already set globally in `_editorial_theme.py`).
+3. Uniform output `dpi=200, facecolor='white'`; for PIL, visually check dimensions and four-side margins after export.
+4. Multiple charts in one deck: keep primary color, accent color, and font-size hierarchy consistent (title 11.5–12 bold, body 10–10.5, footnote 9).
+5. After every chart is saved: open and inspect → no clipping, no label overlap, no black frame (the WPS empty-solidFill lesson) → then embed.
+6. **Left/right margins computed from measured text width** (`label_column_width()`), never estimated from character count — mixed CJK/English underestimates.
 
 ---
 
-## 附：跨图型通用检查
+## 15. Football Field Chart — Valuation Summary Page
 
-1. 中文字体全部显式指定（Microsoft YaHei / msyh*.ttc），不依赖系统默认。
-2. 负号：`axes.unicode_minus=False`（matplotlib）；PIL 无此问题。
-2b. **含 `$` 的文本必须关掉 mathtext**：`plt.rcParams['text.parse_math'] = False`。否则 `$137B` 会被当数学公式解析，中文部分变豆腐块（`_editorial_theme.py` 已全局设置）。
-3. 输出统一 `dpi=200, facecolor='white'`；PIL 输出后目检尺寸与四边留白。
-4. 同一张 deck 里多张图：主色、强调色、字号层级保持一致（标题 11.5–12 bold、正文 10–10.5、注脚 9）。
-5. 每张图落盘后：打开目检 → 无裁切、无标签重叠、无黑框（WPS 空 solidFill 教训）→ 再嵌入。
-6. **左右留白按实测文本宽度算**（`label_column_width()`），不要按字符数估——中英混排会算小。
----
+Template: `scripts/football_field.py`
 
-## 15. 足球场图（Football Field）——估值总结页
+**When to use**: a valuation page aggregating implied value ranges from multiple methods (52-week range / comparables / precedents / DCF / LBO) — see the overlap zone and where the current price sits at a glance.
 
-模板：`scripts/football_field.py`
+**Data shape**: each row = (method name, lower bound, upper bound, basis note).
 
-**何时用**：估值页汇总多种方法（52周区间/可比公司/先例交易/DCF/LBO）的隐含价值区间，一眼看出重叠区与现价位置。
+**Key techniques**:
+1. Draw range bars with `ax.barh(hi-lo, left=lo)` — the transparent-origin trick: bars float from lo to hi, not from zero.
+2. The current-price vertical line `axvline` spans the full chart, labeled at the top; this is the chart's anchor.
+3. Basis must be uniform: EV and equity value must not share one chart; precedent transactions include control premium — mark with a dashed border + footnote "not applicable to minority stakes".
+4. Row order: market evidence (52-week) on top → relative valuation → intrinsic value (DCF) at the bottom; the eye walks from "what is" to "what should be".
+5. Label upper/lower values directly at each bar's right/left side; basis notes after the method name or in the footer.
 
-**数据形状**：每行 = (方法名, 下界, 上界, 口径说明)。
+**Forbidden**: hardcoding ranges to the desired result (cherry-picking); mixing EV and per-share; a single method (that is not a football field).
 
-**关键技法**：
-1. 用 `ax.barh(hi-lo, left=lo)` 画区间条——透明起点技巧，条从 lo 浮到 hi，不是从 0 开始。
-2. 现价竖线 `axvline` 贯穿全图，标在顶端；这是全图的锚点。
-3. 口径必须统一：EV 与股权价值不能混在一张图；先例交易含控制权溢价，用虚线边框 + 注脚标明"少数股权不适用"。
-4. 行序：市场证据（52周）在上 → 相对估值 → 内在价值（DCF）在下，眼睛从"是什么"走到"应该是什么"。
-5. 每条右侧/左侧直标上下界数值，口径说明写在方法名后或页脚。
+## 16. Mekko Market Map (Marimekko) — Size × Share
 
-**禁**：把区间硬编码成想要的结果（cherry-picking）；混用 EV 与每股；只有一条方法（那不是足球场）。
+Template: `scripts/mekko_market.py`
 
-## 16. Mekko 市场地图（Marimekko）——规模 × 份额
+**When to use**: market map. Column width = segment market size, column height = share composition. Find "big but low-share" white space. A signature consulting chart; Excel cannot produce it natively.
 
-模板：`scripts/mekko_market.py`
+**Data shape**: each row = (segment name, size weight, [(company, share %), ...]); shares per column sum to 100.
 
-**何时用**：市场地图。列宽 = 细分市场规模，列高 = 各家份额构成。找"大而份额低"的白空间。咨询标志性图表，Excel 原生不支持。
+**Key techniques**:
+1. Each block's area = size weight × share; **area is proportional to real share** — that is the entire point of a Mekko.
+2. Focus company in deep blue, others in gray scale; the focus color goes to exactly one protagonist.
+3. Label segment name + size share at the column base; label company names inside blocks (only ≥13%; small blocks fold into "Other").
+4. Columns ≤6–7; blocks <5% merge into "Other", otherwise the chart is unreadable.
 
-**数据形状**：每行 = (细分名, 规模权重, [(公司, 份额%), ...])；份额每列合计 100。
+**Forbidden**: equal column widths (that is just a 100% stacked bar); shares not normalized; forcing more than 7 columns.
 
-**关键技法**：
-1. 每块面积 = 规模权重 × 份额，**面积与真实份额成正比**——这是 Mekko 的全部意义。
-2. 焦点公司用深蓝，其余用灰阶；焦点色只给一个主角。
-3. 列底标细分名 + 规模占比；块内标公司名（≥13% 才标，小块的并入"其他"）。
-4. 列数 ≤6–7；小块 <5% 合并成"其他"，否则图读不了。
+## 17. Pareto Chart — Find the Vital Few
 
-**禁**：列宽相等（那只是 100% 堆叠柱）；份额不归一；超过 7 列还硬塞。
+Template: `scripts/pareto_chart.py`
 
-## 17. 帕累托图（Pareto）——找少数关键因素
+**When to use**: loss drivers, customer concentration, complaint types — "which few factors dominate". 80/20 analysis.
 
-模板：`scripts/pareto_chart.py`
+**Data shape**: each row = (factor name, value), sorted descending.
 
-**何时用**：亏损来源、客户集中度、投诉类型——"哪几个因素占了大头"。80/20 分析。
+**Key techniques**:
+1. Bars sorted descending — the precondition of a Pareto: unsorted, "how many items reach 80% cumulative" is meaningless.
+2. Cumulative percentage line (0–100%) on the secondary axis, with every cumulative point labeled.
+3. An 80% reference dashed line (dark red); where the line crosses it is the "count of key factors".
+4. Title states the conclusion: "Top two already account for 70%, near the 80% threshold".
 
-**数据形状**：每行 = (因素名, 数值)，按降序。
+**Forbidden**: no sorting; confusing the two axes' units; more than 8 factors without merging into "Other".
 
-**关键技法**：
-1. 柱按降序排列，这是帕累托的前提——不排序就没有"累计到 80% 需要几项"的意义。
-2. 次坐标轴画累计百分比折线（0–100%），标每个累计点。
-3. 80% 参考虚线（暗红），折线穿过它的位置就是"关键因素数"。
-4. 标题写结论："前两项已占 70%，接近 80% 阈值"。
+## 18. Small Multiples — Multi-Series Trends
 
-**禁**：不排序；双轴单位混淆；因素超过 8 个还不合并"其他"。
+Template: `scripts/small_multiples.py`
 
-## 18. 小倍数图（Small Multiples）——多序列趋势
+**When to use**: trend comparison across multiple entities (8 products/industries/names). Solves "8 lines in one chart become spaghetti"; also the correct answer to "I want a second y-axis" — split into panels, never dual axes.
 
-模板：`scripts/small_multiples.py`
+**Data shape**: each element = (title, [values...]); all series equal length, sharing the y-axis.
 
-**何时用**：多个个体（8 个产品/行业/标的）各自趋势对比。解决"8 条线挤一张图变成意大利面"，也是"想加第二 Y 轴"时的正解——拆格，不要双轴。
+**Key techniques**:
+1. All panels share the y-axis range (`sharey=True`), or trends are incomparable.
+2. Focus series deep blue + dot markers; others thin light-gray lines — one protagonist highlighted per chart.
+3. Panel titles left-aligned; the focus panel bold.
+4. Panels in 3 columns; hide surplus axes.
+5. Do not mix different dimensions into one chart — small multiples suit different entities of the same dimension.
 
-**数据形状**：每个元素 = (标题, [数值...])，所有序列等长、共享 y 轴。
-
-**关键技法**：
-1. 所有格共享 y 轴量程（`sharey=True`），否则趋势不可比。
-2. 焦点序列深蓝 + 圆点标记，其余浅灰细线——一图只高亮一个主角。
-3. 每格标题左对齐，焦点格加粗。
-4. 格子按 3 列排，多余的 axes 隐藏。
-5. 不要把不同量纲的指标塞进同一张图——小倍数适用于同量纲的不同个体。
-
-**禁**：各格独立缩放（会误导）；超过 12 格（一页放不下）；用双 Y 轴表达不同量纲。
+**Forbidden**: per-panel independent scaling (misleading); more than 12 panels (won't fit a page); dual y-axes to express different dimensions.
