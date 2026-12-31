@@ -223,7 +223,7 @@ fig      figsize=(11.6, 5.4) 全页 / (6.2, 4.8) 半页，dpi=100，底色 #FBFC
 连接虚线 增量柱顶→下一柱起点的累计水位点线（LGRAY lw=0.9 ls=':'，zorder=2）
 参考带   axhspan 低饱和底（#E8EDF4 alpha 0.7）+ 右侧标注文字；参考线 axhline 虚线
 轴样式   去全部刻度与 spines；y 向网格 #E3E9F5 lw=0.6
-柱下标签 fig.text 手排，映射公式 fx = L + (cx+0.30)/span*(R-L)——必须与数据层共用 span
+柱下标签 fig.text 手排，映射公式 fx = L + (cx)/span*(R-L)——必须与数据层共用 span
 ```
 
 **三条实战教训（都踩过）**：

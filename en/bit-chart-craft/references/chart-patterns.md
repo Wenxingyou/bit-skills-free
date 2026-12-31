@@ -231,7 +231,7 @@ Connector dotted line from increment bar top to the next bar's starting cumulati
 Reference band axhspan low-saturation fill (#E8EDF4 alpha 0.7) + right-side annotation;
           reference line axhline dashed
 Axis style drop all ticks and spines; y grid #E3E9f5 lw=0.6
-Below-bar labels hand-laid fig.text, mapping fx = L + (cx+0.30)/span*(R-L) —
+Below-bar labels hand-laid fig.text, mapping fx = L + (cx)/span*(R-L) —
           MUST share span with the data layer
 ```
 

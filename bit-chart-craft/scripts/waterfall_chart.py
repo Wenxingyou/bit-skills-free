@@ -124,7 +124,7 @@ ax.grid(axis='y', color=GRID, lw=0.6, zorder=0)
 
 # ---------- 柱下标签（fig 层手排，映射共用 span） ----------
 for cx, lab, sub in zip(centers, LABELS, SUBS):
-    fx = L + (cx + 0.30) / span * (R - L)
+    fx = L + (cx) / span * (R - L)
     fig.text(fx, B - 0.045, lab, ha='center', va='top',
              fontsize=10.5, fontweight='bold', color=TXT)
     if sub:
@@ -132,7 +132,7 @@ for cx, lab, sub in zip(centers, LABELS, SUBS):
                  fontsize=8.5, color=MUTED)
 
 # ---------- 标题与免责（图内顶部，无框） ----------
-fig.text(L, 0.965, '（页面标题由 DSL 承担，此处仅留小标题）',
+fig.text(L, 0.965, '从现状到峰值的驱动分解',
          fontsize=9, color=MUTED, va='top')
 
 os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)

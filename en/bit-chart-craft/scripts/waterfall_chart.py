@@ -124,7 +124,7 @@ ax.grid(axis='y', color=GRID, lw=0.6, zorder=0)
 
 # ---------- 柱下标签（fig 层手排，映射共用 span） ----------
 for cx, lab, sub in zip(centers, LABELS, SUBS):
-    fx = L + (cx + 0.30) / span * (R - L)
+    fx = L + (cx) / span * (R - L)
     fig.text(fx, B - 0.045, lab, ha='center', va='top',
              fontsize=10.5, fontweight='bold', color=TXT)
     if sub:
