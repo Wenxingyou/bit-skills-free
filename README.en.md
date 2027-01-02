@@ -85,7 +85,7 @@ Prefer links? Direct install links (WorkBuddy):
 | `bit-bd-pages-to-interactive-web` | Pages to Interactive Web | PDF / docs / images → one interactive web page |
 | `bit-long-write-segmented` | Long-form Segmented Writing | Long reports in segments: mode routing and stitching |
 | `bit-personal-writing-style-builder` | Personal Writing Style | Distil a writing style and generate a reusable skill |
-| `bit-deai-writing-check` | AI-flavor Writing Check | Pre-delivery checks: density, grammar, back-translation to plain English |
+| `bit-deai-writing-check` | BIT-滚蛋吧AI味 (AI-flavor Be Gone) | Pre-delivery checks: density, grammar, back-translation to plain English |
 | `bit-skill-codify-workflow` | Skill Codify | Turn scattered feedback into durable skill rules |
 | `bit-wechat-search-via-browser` | WeChat Article Search | Search WeChat official-account articles via browser |
 | `bit-asd-ste100` | ASD-STE100 Compliance | Technical-doc compliance checks and rewriting |
