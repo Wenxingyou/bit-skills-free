@@ -40,11 +40,11 @@
 
 ### 效果对比
 
-左边免费版的实际效果，右边 PRO 版的。免费版能干活，PRO 版东西更多。
+两边都是真实产出的实拍：免费版能干活，PRO 版多出工具链与独占图型/框架。
 
 **会动的 PPT**
 
-<img src="media/pro-preview/compare/ppt-deck-对比.png" width="780">
+<img src="media/pro-preview/compare/ppt-deck-实际对比.png" width="780">
 
 PRO 版更多效果：
 
@@ -52,7 +52,7 @@ PRO 版更多效果：
 
 **跨媒介自绘图**
 
-<img src="media/pro-preview/compare/chart-craft-对比.png" width="780">
+<img src="media/pro-preview/compare/chart-craft-实际对比.png" width="780">
 
 PRO 版更多效果：
 
@@ -60,7 +60,7 @@ PRO 版更多效果：
 
 **个人写作风格生成器**
 
-<img src="media/pro-preview/compare/writing-style-对比.png" width="780">
+<img src="media/pro-preview/compare/writing-style-实际对比.png" width="780">
 
 PRO 版更多效果：
 
@@ -68,7 +68,7 @@ PRO 版更多效果：
 
 **工作区安全清理**
 
-<img src="media/pro-preview/compare/workspace-cleanup-对比.png" width="780">
+<img src="media/pro-preview/compare/workspace-cleanup-实际对比.png" width="780">
 
 PRO 版更多效果：
 
