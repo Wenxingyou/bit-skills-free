@@ -34,18 +34,7 @@ Copy a skill directory into your Agent's skills folder (e.g. `~/.workbuddy/skill
 
 ## Like the free edition? The PRO edition goes further
 
-The free edition already does the work. The PRO edition adds the exclusive parts — nine more chart types, the QA toolchain, the style-extraction framework, the cleanup decision table — and keeps getting updates. Try it on [Alipay SkillPay](https://skillpay.alipay.com/) or WorkBuddy. If you like it, pay for it.
-
-
-## Where to buy the PRO edition
-
-The free editions are complete on their own. The PRO editions add exclusive chapters and toolchains (dynamic chart gallery, QA scripts, the style-extraction framework, the cleanup decision table) and **keep getting updates** — new versions free within your plan.
-
-| Channel | Model | Where |
-|---|---|---|
-| SkillHub | pay per call | Search "BIT ·" on [SkillHub](https://skillhub.cn) — Living Slides Pro ¥0.50/call, Chart Craft Pro ¥0.50/call, Writing Style Pro ¥0.10/call, Cleanup Pro ¥0.10/call |
-| Alipay SkillPay | buyout / subscription | Scan the QR cards below, or search the skill name on [SkillPay](https://skillpay.alipay.com/) |
-| WorkBuddy Skill Market | buyout | In the WorkBuddy client: Experts · Skills · Connectors → search the skill name |
+The free edition already does the work. The PRO edition adds the exclusive chapters and toolchains — nine more chart types, the QA toolchain, the style-extraction framework, the cleanup decision table — and **keeps getting updates** (new versions free within your plan). Same skill names across platforms; prices follow each platform's listing.
 
 <table>
 <tr>
@@ -71,6 +60,14 @@ Subscription · ¥2.99/mo<br>
 </td>
 </tr>
 </table>
+
+### Where to buy
+
+Three channels, pick one:/n/n| Channel | Model | Where |
+| SkillHub | pay per call | Search "BIT ·" on [SkillHub](https://skillhub.cn) — Living Slides Pro ¥0.50/call, Chart Craft Pro ¥0.50/call, Writing Style Pro ¥0.10/call, Cleanup Pro ¥0.10/call |
+| WorkBuddy Skill Market | buyout | In the WorkBuddy client: Experts · Skills · Connectors → search the skill name |
+| Alipay SkillPay | buyout / subscription | Scan the QR cards below, or search the skill name on [SkillPay](https://skillpay.alipay.com/) |
+
 
 Prefer links? Direct install links (WorkBuddy):
 

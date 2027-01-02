@@ -6,7 +6,7 @@
 
 > 四个核心技能另有英文版（`en/` 目录），见 [English](README.en.md)。
 >
-> 本仓库全部为免费版。各技能另有 **Pro 版**（独占章节与工具链：动态叙事九图、QA 工具链、五步提取流程、三档判定表等），购买渠道见 [专业版在哪买](#专业版pro在哪买)。
+> 本仓库全部为免费版。各技能另有 **Pro 版**（独占章节与工具链：动态叙事九图、QA 工具链、五步提取流程、三档判定表等），购买渠道见 [Pro 版专区](#用得顺手试试完整的-pro-版)。
 
 ## 技能清单
 
@@ -32,9 +32,11 @@
 把技能目录拷贝到 Agent 的技能目录（如 `~/.workbuddy/skills/`），保持目录内 `SKILL.md` 在顶层即可。Agent 按 SKILL.md 的触发词自动调用。
 
 
+
+
 ## 用得顺手？试试完整的 Pro 版
 
-免费版拿来用着顺手的话，可以去支付宝 SkillPay 配上完整的 Pro 版：动态叙事九图、QA 工具链、铁律判定表这些独占内容都解锁了。好用的话就付费喽。订阅版含持续更新，新能力随版本迭代免费升级。
+免费版拿来用着顺手的话，可以升级完整的 Pro 版：动态叙事九图、QA 工具链、铁律判定表这些独占内容都解锁了，**含持续更新**——新能力随版本迭代免费升级。先看效果，再选购买途径。
 
 <table>
 <tr>
@@ -97,19 +99,11 @@ PRO 版更多效果：
 
 <img src="media/pro-preview/workspace-cleanup/02-试运行报告-清单先行.png" width="230"> <img src="media/pro-preview/workspace-cleanup/03-三档判定表.png" width="230"> <img src="media/pro-preview/workspace-cleanup/04-误删防线.png" width="230">
 
-不想扫码的，也可以在 WorkBuddy 技能市场搜同名技能，或用直达链接一键安装——同样含持续更新，新版本免费升级：
+### 购买途径
 
-- [个人写作风格生成器 · Pro](https://www.workbuddy.cn/share/asset?shareCode=aoErSEBPvGOxjH0FBr1FMl&sig=-9_mDV267kkiPj06)
-- [跨媒介自绘图 · Pro](https://www.workbuddy.cn/share/asset?shareCode=k3w1RKGvxYzMavJQcZaZ7w&sig=NsxhD8j3X3Wk0oMe)
-- [会动的 PPT · Pro](https://www.workbuddy.cn/share/asset?shareCode=KwXzK333MIoXER3IePIxt9&sig=Ah0ot2S_REICGYy7)
-- [工作区安全清理 · Pro](https://www.workbuddy.cn/share/asset?shareCode=N8nOYOuhOVrhe1jFQeSpmG&sig=RuIj315k3zgr_yYZ)
+共有三个途径，任选其一。同一技能在各平台名称一致，价格以平台标价为准。
 
-
-## 专业版（Pro）在哪买
-
-免费版练手够用；需要独占章节与工具链时，Pro 版在三个平台分发。同一技能在各平台名称一致，价格以平台标价为准。
-
-### SkillHub 技能市场
+#### 1. SkillHub 技能市场
 
 - [会动的 PPT · Pro](https://skillhub.cn/skills/user_38e1164a/bit-html-presentation-deck-pro) —— 单次调用 0.50 元，在售
 
@@ -156,11 +150,7 @@ PRO 版更多效果：
 
 在 SkillHub 搜索「BIT ·」可找到同系列全部技能。
 
-### 支付宝 SkillPay
-
-支付宝扫页尾二维码直接购买，或访问 [SkillPay](https://skillpay.alipay.com/) 搜索商品名。买断制一次付费拿整包；**订阅制含持续更新**——图型库、QA 工具链、模板随版本迭代免费升级，新版本在订阅期内自动生效。也可以把商品「购买指令」复制给 Agent（WorkBuddy / 豆包 / 千问 / Codex / Cursor 等），对话内完成付款与安装。
-
-### WorkBuddy 技能市场
+#### 2. WorkBuddy 技能市场
 
 WorkBuddy 客户端左侧「专家 · 技能 · 连接器 → 技能」搜索技能名安装，或用直达链接：
 
@@ -171,9 +161,11 @@ WorkBuddy 客户端左侧「专家 · 技能 · 连接器 → 技能」搜索技
 
 WorkBuddy 市场上的 Pro 技能同样**含持续更新**，与订阅版权益一致：新能力随版本迭代免费升级。
 
+#### 3. 支付宝 SkillPay
+
+在支付宝搜索「SkillPay」，或访问 [SkillPay](https://skillpay.alipay.com/) 搜索商品名。买断制一次付费拿整包；**订阅制含持续更新**——图型库、QA 工具链、模板随版本迭代免费升级，新版本在订阅期内自动生效。也可以把商品「购买指令」复制给 Agent（WorkBuddy / 豆包 / 千问 / Codex / Cursor 等），对话内完成付款与安装。
 
 ## 说明
 
 - 所有示例数据均为演示用途，不含真实业务数据。
 - License: MIT
-
