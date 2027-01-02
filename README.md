@@ -20,7 +20,7 @@
 | `bit-bd-pages-to-interactive-web` | 文档转互动网页 | PDF / 文档 / 图片转可互动单页网页，点击展开、图表缩放 |
 | `bit-long-write-segmented` | 长文分段写作 | 长报告分段写作：模式路由、双模式执行与写入拼接 |
 | `bit-personal-writing-style-builder` | 个人行文风格 | 从范本提取个人行文风格，生成可复用技能包 |
-| `bit-deai-writing-check` | 去AI味写作自查 | 去 AI 味：少就是多、逐层检查与输出要求 |
+| `bit-deai-writing-check` | BIT-滚蛋吧AI味 | 交付前去 AI 味自查：少就是多、回译标准英语、逐层检查 |
 | `bit-skill-codify-workflow` | 技能固化工作流 | 把零散反馈固化成可复用的技能规则 |
 | `bit-wechat-search-via-browser` | 公众号检索 | 用浏览器检索微信公众号文章 |
 | `bit-asd-ste100` | ASD-STE100 合规 | 技术文档合规检测与改写：双模式、核心改写规则与扫描清单 |
@@ -38,9 +38,47 @@
 ### SkillHub 技能市场
 
 - [会动的 PPT · Pro](https://skillhub.cn/skills/user_38e1164a/bit-html-presentation-deck-pro) —— 单次调用 0.50 元，在售
+
+  安装提示词（整段复制给 AI）：
+
+  ```text
+  请根据 https://skillhub.cn/install/skillhub.md，安装 @user_38e1164a/bit-html-presentation-deck-pro。该技能为按次计费（0.50 元/次），使用时需要支付宝支付能力，请一并安装官方支付技能（npx -y @alipay/agent-payment@latest install）。
+  ```
+
 - [跨媒介自绘图 · Pro](https://skillhub.cn/skills/user_38e1164a/bit-chart-craft-pro) —— 单次调用 0.50 元，在售
+
+  安装提示词（整段复制给 AI）：
+
+  ```text
+  请根据 https://skillhub.cn/install/skillhub.md，安装 @user_38e1164a/bit-chart-craft-pro。该技能为按次计费（0.50 元/次），使用时需要支付宝支付能力，请一并安装官方支付技能（npx -y @alipay/agent-payment@latest install）。
+  ```
+
 - [工作区安全清理 · Pro](https://skillhub.cn/skills/user_38e1164a/bit-workspace-cleanup-safe-pro) —— 单次调用 0.10 元，在售
+
+  安装提示词（整段复制给 AI）：
+
+  ```text
+  请根据 https://skillhub.cn/install/skillhub.md，安装 @user_38e1164a/bit-workspace-cleanup-safe-pro。该技能为按次计费（0.10 元/次），使用时需要支付宝支付能力，请一并安装官方支付技能（npx -y @alipay/agent-payment@latest install）。
+  ```
+
 - [个人写作风格生成器 · Pro](https://skillhub.cn/skills/user_38e1164a/bit-personal-writing-style-builder-pro) —— 单次调用 0.10 元，在售
+
+  安装提示词（整段复制给 AI）：
+
+  ```text
+  请根据 https://skillhub.cn/install/skillhub.md，安装 @user_38e1164a/bit-personal-writing-style-builder-pro。该技能为按次计费（0.10 元/次），使用时需要支付宝支付能力，请一并安装官方支付技能（npx -y @alipay/agent-payment@latest install）。
+  ```
+
+**四个一起装**（整段复制给 AI，一次安装全部）：
+
+```text
+请根据 https://skillhub.cn/install/skillhub.md，依次安装以下 4 个技能：
+1. @user_38e1164a/bit-html-presentation-deck-pro（0.50 元/次）
+2. @user_38e1164a/bit-chart-craft-pro（0.50 元/次）
+3. @user_38e1164a/bit-workspace-cleanup-safe-pro（0.10 元/次）
+4. @user_38e1164a/bit-personal-writing-style-builder-pro（0.10 元/次）
+这些技能均为按次计费（2 个 0.50 元/次、2 个 0.10 元/次），使用时需要支付宝支付能力，请一并安装官方支付技能（npx -y @alipay/agent-payment@latest install）。
+```
 
 在 SkillHub 搜索「BIT ·」可找到同系列全部技能。
 
