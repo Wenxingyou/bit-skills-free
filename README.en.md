@@ -31,6 +31,12 @@ PRO edition adds nine more chart types (radar / funnel / K-line / box plot / gau
 
 Copy a skill directory into your Agent's skills folder (e.g. `~/.workbuddy/skills/`), keeping `SKILL.md` at the top level. The Agent picks it up by trigger words.
 
+
+## Like the free edition? The PRO edition goes further
+
+The free edition already does the work. The PRO edition adds the exclusive parts — nine more chart types, the QA toolchain, the style-extraction framework, the cleanup decision table — and keeps getting updates. Try it on [Alipay SkillPay](https://skillpay.alipay.com/) or WorkBuddy. If you like it, pay for it.
+
+
 ## Where to buy the PRO edition
 
 The free editions are complete on their own. The PRO editions add exclusive chapters and toolchains (dynamic chart gallery, QA scripts, the style-extraction framework, the cleanup decision table) and **keep getting updates** — new versions free within your plan.
@@ -98,6 +104,3 @@ MIT. All sample data is synthetic demo content.
 
 ---
 
-## Like the free edition? The PRO edition goes further
-
-The free edition already does the work. The PRO edition adds the exclusive parts — nine more chart types, the QA toolchain, the style-extraction framework, the cleanup decision table — and keeps getting updates. Try it on [Alipay SkillPay](https://skillpay.alipay.com/) or WorkBuddy. If you like it, pay for it.
