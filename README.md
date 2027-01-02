@@ -36,32 +36,7 @@
 
 ## 用得顺手？试试完整的 Pro 版
 
-免费版拿来用着顺手的话，可以升级完整的 Pro 版：动态叙事九图、QA 工具链、铁律判定表这些独占内容都解锁了，**含持续更新**——新能力随版本迭代免费升级。先看效果，再选购买途径。
-
-<table>
-<tr>
-<td align="center" width="25%">
-<b>个人写作风格生成器 Pro</b><br>
-一次性买断 · ¥0.5<br>
-<img src="media/skillpay/personal-writing-style-pro.png" width="170">
-</td>
-<td align="center" width="25%">
-<b>跨媒介自绘图 Pro</b><br>
-订阅制 · ¥2.99/月<br>
-<img src="media/skillpay/chart-craft-pro.png" width="170">
-</td>
-<td align="center" width="25%">
-<b>会动的 PPT Pro</b><br>
-订阅制 · ¥10/月<br>
-<img src="media/skillpay/presentation-deck-pro.png" width="170">
-</td>
-<td align="center" width="25%">
-<b>工作区安全清理 Pro</b><br>
-订阅制 · ¥2.99/月<br>
-<img src="media/skillpay/workspace-cleanup-pro.png" width="170">
-</td>
-</tr>
-</table>
+免费版拿来用着顺手的话，可以升级完整的 Pro 版：动态叙事九图、QA 工具链、铁律判定表这些独占内容都解锁了。新能力随版本持续免费更新，先看效果再选购买途径。
 
 ### 效果对比
 
@@ -163,7 +138,32 @@ WorkBuddy 市场上的 Pro 技能同样**含持续更新**，与订阅版权益�
 
 #### 3. 支付宝 SkillPay
 
-在支付宝搜索「SkillPay」，或访问 [SkillPay](https://skillpay.alipay.com/) 搜索商品名。买断制一次付费拿整包；**订阅制含持续更新**——图型库、QA 工具链、模板随版本迭代免费升级，新版本在订阅期内自动生效。也可以把商品「购买指令」复制给 Agent（WorkBuddy / 豆包 / 千问 / Codex / Cursor 等），对话内完成付款与安装。
+扫下方卡片中的二维码直接购买；也可在支付宝搜索「SkillPay」，或访问 [SkillPay](https://skillpay.alipay.com/) 搜索商品名。买断制一次付费拿整包；**订阅制含持续更新**——图型库、QA 工具链、模板随版本迭代免费升级，新版本在订阅期内自动生效。也可以把商品「购买指令」复制给 Agent（WorkBuddy / 豆包 / 千问 / Codex / Cursor 等），对话内完成付款与安装。
+
+<table>
+<tr>
+<td align="center" width="25%">
+<b>个人写作风格生成器 Pro</b><br>
+一次性买断 · ¥0.5<br>
+<img src="media/skillpay/personal-writing-style-pro.png" width="170">
+</td>
+<td align="center" width="25%">
+<b>跨媒介自绘图 Pro</b><br>
+订阅制 · ¥2.99/月<br>
+<img src="media/skillpay/chart-craft-pro.png" width="170">
+</td>
+<td align="center" width="25%">
+<b>会动的 PPT Pro</b><br>
+订阅制 · ¥10/月<br>
+<img src="media/skillpay/presentation-deck-pro.png" width="170">
+</td>
+<td align="center" width="25%">
+<b>工作区安全清理 Pro</b><br>
+订阅制 · ¥2.99/月<br>
+<img src="media/skillpay/workspace-cleanup-pro.png" width="170">
+</td>
+</tr>
+</table>
 
 ## 说明
 

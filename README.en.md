@@ -31,12 +31,25 @@ PRO edition adds nine more chart types (radar / funnel / K-line / box plot / gau
 
 Copy a skill directory into your Agent's skills folder (e.g. `~/.workbuddy/skills/`), keeping `SKILL.md` at the top level. The Agent picks it up by trigger words.
 
-
 ## Like the free edition? The PRO edition goes further
 
-The free edition already does the work. The PRO edition adds the exclusive chapters and toolchains — nine more chart types, the QA toolchain, the style-extraction framework, the cleanup decision table — and **keeps getting updates** (new versions free within your plan). Same skill names across platforms; prices follow each platform's listing.
+The free edition already does the work. The PRO edition adds the exclusive chapters and toolchains — nine more chart types, the QA toolchain, the style-extraction framework, the cleanup decision table — and **keeps getting updates** (new versions free within your plan). New capabilities keep landing as free updates — see the results first, then pick a purchase channel. Same skill names across platforms; prices follow each platform's listing.
 
-<table>
+### Where to buy
+
+Three channels, pick one:/n/n| Channel | Model | Where |
+| SkillHub | pay per call | Search "BIT ·" on [SkillHub](https://skillhub.cn) — Living Slides Pro ¥0.50/call, Chart Craft Pro ¥0.50/call, Writing Style Pro ¥0.10/call, Cleanup Pro ¥0.10/call |
+| WorkBuddy Skill Market | buyout | In the WorkBuddy client: Experts · Skills · Connectors → search the skill name |
+| Alipay SkillPay | buyout / subscription | Scan the QR cards below, or search the skill name on [SkillPay](https://skillpay.alipay.com/) |
+
+Prefer links? Direct install links (WorkBuddy):
+
+- [Personal Writing Style Pro](https://www.workbuddy.cn/share/asset?shareCode=aoErSEBPvGOxjH0FBr1FMl&sig=-9_mDV267kkiPj06)
+- [Chart Craft Pro](https://www.workbuddy.cn/share/asset?shareCode=k3w1RKGvxYzMavJQcZaZ7w&sig=NsxhD8j3X3Wk0oMe)
+- [Living Slides Pro](https://www.workbuddy.cn/share/asset?shareCode=KwXzK333MIoXER3IePIxt9&sig=Ah0ot2S_REICGYy7)
+- [Workspace Cleanup Pro](https://www.workbuddy.cn/share/asset?shareCode=N8nOYOuhOVrhe1jFQeSpmG&sig=RuIj315k3zgr_yYZ)
+
+Alipay SkillPay purchase cards — scan the QR code inside each card:/n/n<table>
 <tr>
 <td align="center" width="25%">
 <b>Writing Style Pro</b><br>
@@ -60,21 +73,6 @@ Subscription · ¥2.99/mo<br>
 </td>
 </tr>
 </table>
-
-### Where to buy
-
-Three channels, pick one:/n/n| Channel | Model | Where |
-| SkillHub | pay per call | Search "BIT ·" on [SkillHub](https://skillhub.cn) — Living Slides Pro ¥0.50/call, Chart Craft Pro ¥0.50/call, Writing Style Pro ¥0.10/call, Cleanup Pro ¥0.10/call |
-| WorkBuddy Skill Market | buyout | In the WorkBuddy client: Experts · Skills · Connectors → search the skill name |
-| Alipay SkillPay | buyout / subscription | Scan the QR cards below, or search the skill name on [SkillPay](https://skillpay.alipay.com/) |
-
-
-Prefer links? Direct install links (WorkBuddy):
-
-- [Personal Writing Style Pro](https://www.workbuddy.cn/share/asset?shareCode=aoErSEBPvGOxjH0FBr1FMl&sig=-9_mDV267kkiPj06)
-- [Chart Craft Pro](https://www.workbuddy.cn/share/asset?shareCode=k3w1RKGvxYzMavJQcZaZ7w&sig=NsxhD8j3X3Wk0oMe)
-- [Living Slides Pro](https://www.workbuddy.cn/share/asset?shareCode=KwXzK333MIoXER3IePIxt9&sig=Ah0ot2S_REICGYy7)
-- [Workspace Cleanup Pro](https://www.workbuddy.cn/share/asset?shareCode=N8nOYOuhOVrhe1jFQeSpmG&sig=RuIj315k3zgr_yYZ)
 
 ## Full catalog (Chinese editions)
 
